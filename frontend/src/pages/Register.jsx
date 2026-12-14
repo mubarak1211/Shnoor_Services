@@ -1,10 +1,9 @@
-
 import {useState} from "react";
 import {Link,useNavigate} from "react-router-dom";
 import api from "../services/api";
 
-function Register() {
-    const [formData, setFormData] = useState({
+function Register(){
+    const [formData,setFormData] = useState({
         full_name: "",
         email: "",
         phone: "",
@@ -23,21 +22,21 @@ function Register() {
 
     const handleSubmit =async(e)=>{
         e.preventDefault();
-
-        if (formData.password !== formData.confirmPassword) {
+        if (formData.password !== formData.confirmPassword){
             alert("Passwords do not match");
             return;
         }
         try{
-            const {confirmPassword,...userData } =formData;
+            const {confirmPassword,...userData} =formData;
             const response = await api.post("/auth/register",userData);
+            console.log(userData)
             alert(response.data.message);
             if (formData.role_id === "2") {
                 navigate("/provider/dashboard");
-            } else {
+            } else if(formData.role_id ==="3") {
                 navigate("/customer/dashboard");
             }
-        } catch (error) {
+        }catch(error){
             alert(error.response?.data?.message || "Registration failed");
         }
     };
@@ -111,11 +110,8 @@ function Register() {
 
                     <div className="form-group">
                         <label>Register As</label>
-                        <select
-                            name="role_id"
-                            value={formData.role_id}
-                            onChange={handleChange}
-                        >
+                        <select name="role_id" value={formData.role_id} onChange={handleChange} required>
+                            <option>Select</option>
                             <option value="3">Customer</option>
                             <option value="2">Service Provider</option>
                         </select>

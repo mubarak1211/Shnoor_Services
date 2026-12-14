@@ -1,0 +1,137 @@
+/* ADMIN LAYOUT */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #F5F1F5;
+}
+
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #301F3E;
+    padding: 25px 18px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-header {
+    min-height: 95px;
+    background: #FFFFFF;
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-header .header-title h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #211443;
+}
+
+.admin-header .header-title p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #77718A;
+}
+
+.admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-search {
+    width: 230px;
+    padding: 11px 15px;
+    border: 1px solid #E5DDF5;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.admin-search:focus {
+    border-color: #764D79;
+}
+
+.admin-notification {
+    padding: 11px 15px;
+    background: #F2EAF4;
+    color: #764D79;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #764D79;
+    color: #FFFFFF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+.admin-user h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #211443;
+}
+
+.admin-user p {
+    margin-top: 3px;
+    font-size: 12px;
+    color: #77718A;
+}
+
+.admin-content {
+    padding: 30px;
+}
+
+
+.admin-sidebar .sidebar-logout {
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 16px;
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #764D79;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-sidebar .sidebar-logout:hover {
+    background: #764D79;
+}

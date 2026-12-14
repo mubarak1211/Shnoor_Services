@@ -10,6 +10,7 @@ app.use(express.json())
 const authRoutes = require("./routes/authRoutes");
 const errorMiddleware = require("./middlewares/errorMiddleware");
 
+
 app.get("/home",(req,res)=>{
     res.json({
         message:"working fine"

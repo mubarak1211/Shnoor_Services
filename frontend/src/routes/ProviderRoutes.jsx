@@ -1,0 +1,25 @@
+import {Routes,Route} from "react-router-dom";
+import "../styles/provider.css"
+
+
+import ProviderDashboard from "../pages/provider/ProviderDashboard";
+import MySchedule from "../pages/provider/MySchedule";
+import Appointments from "../pages/provider/Appointments";
+import Availability from "../pages/provider/Availability";
+import Profile from "../pages/provider/Profile";
+import Settings from "../pages/provider/Settings";
+
+function ProviderRoutes() {
+    return (
+        <Routes>
+            <Route path="/dashboard" element={<ProviderDashboard />} />
+            <Route path="/schedule" element={<MySchedule />} />
+            <Route path="/appointments" element={<Appointments />} />
+            <Route path="/availability" element={<Availability />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+        </Routes>
+    );
+}
+
+export default ProviderRoutes;

@@ -5,7 +5,7 @@ const generateToken =(user)=> {
             id: user.id,
             role_id: user.role_id
         },
-        "shnoorServices_key",
+        process.env.JWT_SECRET,
         {
             expiresIn: "1d"
         }

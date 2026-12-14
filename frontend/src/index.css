@@ -1,11 +1,12 @@
 :root {
-    --primary: #6637CF;
+    --primary: #764D79;
     --secondary: #8B5CF6;
-    --sidebar: #301766;
-    --background: #F5F1FF;
+    --sidebar: #301F3E;
+    --background: #F5F1F5;
     --white: #FFFFFF;
     --text: #211443;
     --border: #E5DDF5;
+    --muted: #77718A;
 
     --success: #10B981;
     --warning: #F59E0B;
@@ -18,11 +19,13 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     font-family: Arial, sans-serif;
     background: var(--background);
     color: var(--text);
 }
+
 .login-container {
     min-height: 100vh;
     display: flex;
@@ -30,6 +33,7 @@ body {
     align-items: center;
     padding: 20px;
 }
+
 .login-card {
     width: 100%;
     max-width: 420px;
@@ -38,30 +42,36 @@ body {
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
+
 .login-card h1 {
     text-align: center;
     color: var(--primary);
     margin-bottom: 35px;
     font-size: 28px;
 }
+
 .login-card h2 {
     margin-bottom: 10px;
     font-size: 24px;
 }
+
 .subtitle {
     color: var(--muted);
     margin-bottom: 25px;
     font-size: 14px;
 }
+
 .form-group {
     margin-bottom: 20px;
 }
+
 .form-group label {
     display: block;
     margin-bottom: 8px;
     font-weight: bold;
     font-size: 14px;
 }
+
 .form-group input {
     width: 100%;
     padding: 12px;
@@ -70,6 +80,7 @@ body {
     font-size: 15px;
     transition: border-color 0.2s;
 }
+
 .login-card button {
     width: 100%;
     padding: 13px;
@@ -81,15 +92,18 @@ body {
     cursor: pointer;
     transition: background 0.2s;
 }
+
 .login-card button:hover {
     background: var(--secondary);
 }
+
 .register-text {
     text-align: center;
     margin-top: 25px;
     color: var(--muted);
     font-size: 14px;
 }
+
 .register-text a {
     color: var(--primary);
     text-decoration: none;
@@ -100,6 +114,7 @@ body {
     text-decoration: underline;
 }
 
+/* Register */
 
 .register-container {
     min-height: 100vh;
@@ -163,4 +178,123 @@ body {
     background: var(--secondary);
 }
 
+/* Common Sidebar */
 
+.sidebar-brand {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.sidebar-brand p {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin: 4px 0;
+    color: #D6C8F5;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 13px;
+    color: #CBB8D7;
+    margin-top: 12px;
+}
+
+.sidebar-link {
+    display: block;
+    text-decoration: none;
+    color: #E2D8E9;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--text);
+}
+
+.header-title p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right input {
+    padding: 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    width: 220px;
+}
+
+.header-right input:focus {
+    border-color: var(--primary);
+}
+
+.notification-btn {
+    background: #F2EAF4;
+    color: var(--primary);
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.sidebar-logout {
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 16px;
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #764D79;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar-logout:hover {
+    background: #764D79;
+}
+
+.customer-sidebar nav,
+.provider-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

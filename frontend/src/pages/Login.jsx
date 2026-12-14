@@ -1,40 +1,36 @@
-
 import {useState} from "react";
 import {Link,useNavigate} from "react-router-dom";
 import api from "../services/api";
 
-function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+function Login(){
+    const [email,setEmail] = useState("");
+    const [password,setPassword] = useState("");
     const navigate = useNavigate();
 
-const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-        const response = await api.post("/auth/login", {
-            email,
-            password
-        });
-        console.log("Login Response:",response.data);
-        localStorage.setItem("token",response.data.token);
-        const roleId = Number(response.data.user?.role_id);
+    const handleSubmit =async(e)=>{
+        e.preventDefault();
+        try {
+            const response = await api.post("/auth/login", {email,password});
+            console.log("Login Response:",response.data);
+            localStorage.setItem("token",response.data.token);
+            const roleId = Number(response.data.user.role_id);
 
+            if(roleId === 1){
+                navigate("/admin/dashboard");
+            }else if(roleId === 2){
+                navigate("/provider/dashboard");
+            }else if(roleId === 3){
+                navigate("/customer/dashboard");
+            }else{
+                alert("User role not found!!");
+            }
 
-        if (roleId === 1) {
-            navigate("/admin/dashboard");
-        } else if (roleId === 2) {
-            navigate("/provider/dashboard");
-        } else if (roleId === 3) {
-            navigate("/customer/dashboard");
-        } else {
-            alert("User role not found. Check backend login response.");
+        }catch(error){
+            console.log("Login error...");
+            alert("Login failed");
         }
+        };
 
-    } catch (error) {
-        console.log("Login Error");
-        alert("Login failed");
-    }
-};
 
     return (
         <div className="login-container">
