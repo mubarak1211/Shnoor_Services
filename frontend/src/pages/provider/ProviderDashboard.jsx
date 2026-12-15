@@ -4,7 +4,7 @@ function ProviderDashboard() {
     return (
         <ProviderLayout>
 
-            <h2>Dashboard</h2>
+            <h2>Provider Dashboard</h2>
 
         </ProviderLayout>
 

@@ -1,16 +1,36 @@
+import {useState} from "react";
 import CustomerSidebar from "./customerSidebar";
-import CustomerHeader from "./customerHeader";
-function CustomerLayout({children}){
+import CustomerHeader from "./CustomerHeader";
 
-    return(
+function CustomerLayout({ children }){
+
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    
+    return (
         <div className="customer-layout">
-            <CustomerSidebar />
+
+            <CustomerSidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+
+            {sidebarOpen && (
+                <div
+                    className="customer-overlay"
+                    onClick={() => setSidebarOpen(false)}
+                ></div>
+            )}
+
             <div className="customer-main">
-                <CustomerHeader />
+
+                <CustomerHeader
+                    sidebarOpen={sidebarOpen}
+                    setSidebarOpen={setSidebarOpen}
+                />
+
                 <main className="customer-content">
                     {children}
                 </main>
+
             </div>
+
         </div>
     );
 }
