@@ -1,12 +1,14 @@
-import AppRoutes from "./routes/appRoutes.jsx"
-import {BrowserRouter} from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes.jsx";
+import { BrowserRouter } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
     return (
         <BrowserRouter>
-            <AppRoutes/>
+            <AuthProvider>
+                <AppRoutes />
+            </AuthProvider>
         </BrowserRouter>
-        
     );
 }
 

@@ -1,9 +1,9 @@
-import {useState} from "react";
-import {Link,useNavigate} from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 function Register(){
-    const [formData,setFormData] = useState({
+    const [formData, setFormData] = useState({
         full_name: "",
         email: "",
         phone: "",
@@ -11,33 +11,34 @@ function Register(){
         confirmPassword: "",
         role_id: ""
     });
+
     const navigate = useNavigate();
+
     const handleChange = (e)=>{
-        const {name,value} = e.target;
+        const { name, value } = e.target;
         setFormData({
             ...formData,
             [name]: value
         });
     };
 
-    const handleSubmit =async(e)=>{
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (formData.password !== formData.confirmPassword){
+
+        if (formData.password !== formData.confirmPassword) {
             alert("Passwords do not match");
             return;
         }
-        try{
-            const {confirmPassword,...userData} =formData;
-            const response = await api.post("/auth/register",userData);
-            console.log(userData)
+
+        try {
+            const { confirmPassword, ...userData } = formData;
+            const response = await api.post("/auth/register", userData);
+            console.log(response.data.user)
             alert(response.data.message);
-            if (formData.role_id === "2") {
-                navigate("/provider/dashboard");
-            } else if(formData.role_id ==="3") {
-                navigate("/customer/dashboard");
-            }
+            navigate("/auth/login");
+
         }catch(error){
-            alert(error.response?.data?.message || "Registration failed");
+            alert("Registration failed");
         }
     };
 
@@ -48,6 +49,7 @@ function Register(){
                 <h2>Create Account</h2>
 
                 <form onSubmit={handleSubmit}>
+
                     <div className="form-group">
                         <label>Full Name</label>
                         <input
@@ -110,15 +112,28 @@ function Register(){
 
                     <div className="form-group">
                         <label>Register As</label>
-                        <select name="role_id" value={formData.role_id} onChange={handleChange} required>
-                            <option>Select</option>
+
+                        <select
+                            name="role_id"
+                            value={formData.role_id}
+                            onChange={handleChange}
+                            required
+                        >
+                            <option value="" disabled>Select</option>
                             <option value="3">Customer</option>
                             <option value="2">Service Provider</option>
                         </select>
                     </div>
+
                     <button type="submit">Create Account</button>
+
                 </form>
-                <p className="register-text">Already have an account?<Link to="/login"> Login</Link></p>
+
+                <p className="register-text">
+                    Already have an account?
+                    <Link to="/auth/login"> Login</Link>
+                </p>
+
             </div>
         </div>
     );

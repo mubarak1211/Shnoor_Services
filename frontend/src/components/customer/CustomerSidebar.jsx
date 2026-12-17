@@ -1,8 +1,14 @@
-import { NavLink } from "react-router-dom";
+import { NavLink,useNavigate} from "react-router-dom";
 import {LayoutDashboard,CalendarDays,Search,CalendarPlus,UserRound,Settings,LogOut,X} from "lucide-react";
+import {useAuth} from "../../context/AuthContext";
 
 function CustomerSidebar({ sidebarOpen, setSidebarOpen }) {
-
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+    const handleLogout = async () => {
+        await logout();
+        navigate("/auth/login", { replace: true });
+    };
     return (
         <aside className={`customer-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
 
@@ -79,7 +85,7 @@ function CustomerSidebar({ sidebarOpen, setSidebarOpen }) {
 
             </nav>
 
-            <button className="sidebar-logout">
+            <button className="sidebar-logout" onClick={handleLogout}>
                 <LogOut size={20} />
                 <span>Logout</span>
             </button>
