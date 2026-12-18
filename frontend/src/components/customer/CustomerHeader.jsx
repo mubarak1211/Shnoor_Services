@@ -1,13 +1,53 @@
-import {Menu,Search,Bell,UserRound,ArrowRight} from "lucide-react";
-import { useState } from "react";
+import {Menu,Search,Bell,UserRound,ArrowRight,ChevronDown,Settings,LogOut} from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 function CustomerHeader({sidebarOpen,setSidebarOpen}){
+
     const [search, setSearch] = useState("");
-    const handleSubmit = (e) => {
+    const [profileOpen, setProfileOpen] = useState(false);
+    const [notificationOpen, setNotificationOpen] = useState(false);
+
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const profileRef = useRef(null);
+    const notificationRef = useRef(null);
+
+    const handleSubmit = (e)=>{
         e.preventDefault();
 
         console.log("Search:", search);
     };
+
+    const handleLogout = async()=>{
+        await logout();
+        navigate("/auth/login");
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (e)=>{
+
+            if (
+                profileRef.current &&
+                !profileRef.current.contains(e.target) &&
+                notificationRef.current &&
+                !notificationRef.current.contains(e.target)
+            ) {
+                setProfileOpen(false);
+                setNotificationOpen(false);
+            }
+
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+
+    }, []);
 
     return (
         <header className={`customer-header ${sidebarOpen ? "header-sidebar-open" : ""}`}>
@@ -24,7 +64,7 @@ function CustomerHeader({sidebarOpen,setSidebarOpen}){
 
                 <div className="header-title">
                     <h2>Customer Dashboard</h2>
-                    <p>Welcome back, Customer!</p>
+                    <p>{`Welcome back, ${user.full_name}`}</p>
                 </div>
 
             </div>
@@ -48,20 +88,130 @@ function CustomerHeader({sidebarOpen,setSidebarOpen}){
 
             <div className="header-right">
 
-                <button className="notification-btn">
-                    <Bell size={21} />
-                </button>
+                <div className="notification-wrapper" ref={notificationRef}>
 
-                <div className="customer-user">
+                    <button
+                        type="button"
+                        className="notification-btn"
+                        onClick={() => {
+                            setNotificationOpen(!notificationOpen);
+                            setProfileOpen(false);
+                        }}
+                    >
+                        <Bell size={21} />
+                    </button>
 
-                    <div className="user-avatar">
-                        <UserRound size={20} />
-                    </div>
+                    {notificationOpen && (
+                        <div className="notification-dropdown">
 
-                    <div>
-                        <h4>Customer</h4>
-                        <p>Customer</p>
-                    </div>
+                            <div className="notification-header">
+                                <h4>Notifications</h4>
+                                <span>0 New</span>
+                            </div>
+
+                            <div className="notification-divider"></div>
+
+                            <div className="notification-empty">
+
+                                <div className="notification-empty-icon">
+                                    <Bell size={27} />
+                                </div>
+
+                                <h4>No notifications right now</h4>
+
+                                <p>
+                                    You're all caught up! We'll notify you
+                                    when something arrives.
+                                </p>
+
+                            </div>
+
+                        </div>
+                    )}
+
+                </div>
+
+                <div className="customer-user" ref={profileRef}>
+
+                    <button
+                        type="button"
+                        className="customer-profile-btn"
+                        onClick={() => {
+                            setProfileOpen(!profileOpen);
+                            setNotificationOpen(false);
+                        }}
+                    >
+
+                        <div className="user-avatar">
+                            <UserRound size={20} />
+                        </div>
+
+                        <div className="customer-user-info">
+                            <h4>{user.full_name}</h4>
+                            <p>Customer</p>
+                        </div>
+
+                        <ChevronDown
+                            size={16}
+                            style={{
+                                transform: profileOpen ? "rotate(180deg)" : "rotate(0deg)",
+                                transition: "transform 0.2s ease"
+                            }}
+                        />
+
+                    </button>
+
+                    {profileOpen && (
+                        <div className="profile-dropdown">
+
+                            <div className="profile-dropdown-info">
+
+                                <div className="profile-avatar">
+                                    <UserRound size={32} />
+                                </div>
+
+                                <h4>{user.full_name}</h4>
+                                <p>{user.email}</p>
+
+                            </div>
+
+                            <div className="profile-dropdown-divider"></div>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setProfileOpen(false);
+                                    navigate("/customer/profile");
+                                }}
+                            >
+                                <UserRound size={18} />
+                                My Profile
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setProfileOpen(false);
+                                    navigate("/customer/settings");
+                                }}
+                            >
+                                <Settings size={18} />
+                                Settings
+                            </button>
+
+                            <div className="profile-dropdown-divider"></div>
+
+                            <button
+                                type="button"
+                                className="profile-logout"
+                                onClick={handleLogout}
+                            >
+                                <LogOut size={18} />
+                                Logout
+                            </button>
+
+                        </div>
+                    )}
 
                 </div>
 

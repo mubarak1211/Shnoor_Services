@@ -1,3 +1,4 @@
+
 .admin-layout {
     display: flex;
     min-height: 100vh;
@@ -10,6 +11,7 @@
     flex: 1;
     flex-direction: column;
     min-width: 0;
+    overflow: visible;
 }
 
 .admin-content {
@@ -29,6 +31,7 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .admin-sidebar nav {
@@ -70,6 +73,8 @@
 }
 
 .admin-layout .admin-header {
+    position: relative;
+    z-index: 10;
     width: 100%;
     min-width: 0;
     height: 80px;
@@ -207,10 +212,20 @@
 }
 
 .admin-user {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 11px;
     flex-shrink: 0;
+}
+
+.admin-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #211443;
 }
 
 .admin-avatar {
@@ -222,20 +237,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
     flex-shrink: 0;
 }
 
-.admin-user h4 {
+.admin-user-info {
+    text-align: left;
+}
+
+.admin-user-info h4,
+.admin-user-info p {
     margin: 0;
+}
+
+.admin-user-info h4 {
     font-size: 14px;
+    font-weight: 600;
     color: #211443;
 }
 
-.admin-user p {
-    margin: 3px 0 0;
-    font-size: 12px;
+.admin-user-info p {
+    margin-top: 3px;
     color: #77718A;
+    font-size: 12px;
 }
 
 .admin-menu-btn,
@@ -243,9 +266,143 @@
     display: none;
 }
 
+.notification-wrapper {
+    position: relative;
+}
+
+.profile-dropdown,
+.notification-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 260px;
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(33, 20, 67, 0.12);
+    z-index: 1100;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.profile-dropdown-info {
+    padding: 18px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1F5;
+    color: #764D79;
+    border-radius: 50%;
+}
+
+.profile-dropdown-info h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.profile-dropdown-info p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: #77718A;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown-divider,
+.notification-divider {
+    height: 1px;
+    background: #E5DDF5;
+}
+
+.profile-dropdown > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: none;
+    background: transparent;
+    color: #211443;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+}
+
+.profile-dropdown > button:hover {
+    background: #F5F1F5;
+}
+
+.profile-dropdown .profile-logout {
+    color: #DC2626;
+}
+
+.notification-dropdown {
+    width: 310px;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+}
+
+.notification-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.notification-header span {
+    font-size: 11px;
+    font-weight: 500;
+    color: #764D79;
+}
+
+.notification-empty {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.notification-empty-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1F5;
+    color: #764D79;
+    border-radius: 50%;
+}
+
+.notification-empty h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.notification-empty p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #77718A;
+}
+
 @media (max-width: 1024px) {
     .admin-layout .admin-header {
-        display: grid;
         height: 75px;
         min-height: 75px;
         max-height: 75px;
@@ -258,7 +415,7 @@
         display: none !important;
     }
 
-    .admin-user > div:last-child {
+    .admin-user-info {
         display: none;
     }
 
@@ -275,8 +432,11 @@
     }
 
     .admin-main {
+        display: flex;
+        flex-direction: column;
         width: 100%;
         min-width: 0;
+        min-height: 100vh;
     }
 
     .admin-layout .admin-header {
@@ -313,7 +473,6 @@
     }
 
     .admin-search-box {
-        flex: none;
         width: 100%;
         min-width: 0;
         height: 40px;
@@ -332,6 +491,7 @@
     .admin-header-right {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 8px;
         flex-shrink: 0;
     }
@@ -341,7 +501,15 @@
         height: 38px;
     }
 
-    .admin-user > div:last-child {
+    .admin-user-info {
+        display: none;
+    }
+
+    .admin-profile-btn {
+        gap: 0;
+    }
+
+    .admin-profile-btn > svg:last-child {
         display: none;
     }
 
@@ -397,13 +565,32 @@
         min-width: 0;
         padding: 16px;
     }
+
+    .profile-dropdown {
+        right: 0;
+        width: 245px;
+    }
+
+    .notification-dropdown {
+        right: -45px;
+        width: min(290px, calc(100vw - 24px));
+    }
+
+    .admin-notification svg {
+        width: 19px;
+        height: 19px;
+    }
 }
 
 @media (max-width: 480px) {
-    .admin-header {
+    .admin-layout .admin-header {
         padding: 10px;
         gap: 7px;
         grid-template-columns: 72px 1fr 72px;
+    }
+
+    .admin-header .header-left {
+        gap: 8px;
     }
 
     .admin-search-box {
@@ -431,6 +618,24 @@
     .admin-avatar {
         width: 32px;
         height: 32px;
+    }
+
+    .admin-profile-btn {
+        gap: 0;
+    }
+
+    .admin-profile-btn > svg:last-child {
+        display: none;
+    }
+
+    .profile-dropdown {
+        right: -5px;
+        width: 230px;
+    }
+
+    .notification-dropdown {
+        right: -42px;
+        width: min(280px, calc(100vw - 20px));
     }
 
     .admin-content {
