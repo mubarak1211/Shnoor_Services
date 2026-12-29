@@ -5,7 +5,7 @@ import ProviderDashboard from "../pages/provider/ProviderDashboard";
 import MySchedule from "../pages/provider/MySchedule";
 import Appointments from "../pages/provider/Appointments";
 import Availability from "../pages/provider/Availability";
-import Profile from "../pages/provider/Profile";
+import MyProfile from "../pages/provider/MyProfile";
 import Settings from "../pages/provider/Settings";
 
 function ProviderRoutes(){
@@ -15,7 +15,7 @@ function ProviderRoutes(){
             <Route path="/schedule" element={<MySchedule />} />
             <Route path="/appointments" element={<Appointments />} />
             <Route path="/availability" element={<Availability />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile" element={<MyProfile />} />
             <Route path="/settings" element={<Settings />} />
         </Routes>
     );

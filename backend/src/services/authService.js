@@ -1,3 +1,4 @@
+
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
 const serviceCategoryModel = require("../models/serviceCategory");
@@ -74,12 +75,7 @@ const registerCustomer = async (userData) => {
         `INSERT INTO customer_info
         (user_id, address, city, state, postal_code)
         VALUES ($1, $2, $3, $4, $5)`,
-        [
-            address,
-            city,
-            state,
-            postal_code
-        ]
+        [address, city, state, postal_code]
     );
 };
 
@@ -125,7 +121,52 @@ const registerProvider = async (userData) => {
     );
 };
 
+const changePassword = async (userId, currentPassword, newPassword) => {
+    if (!currentPassword || !newPassword) {
+        throw new Error("Please provide both passwords");
+    }
+
+    if (newPassword.length < 8) {
+        throw new Error("New password must contain at least 8 characters");
+    }
+
+    if (currentPassword === newPassword) {
+        throw new Error("New password must be different from current password");
+    }
+
+    const result = await pool.query(
+        "SELECT password FROM users WHERE id = $1",
+        [userId]
+    );
+
+    if (result.rows.length === 0) {
+        throw new Error("User account not found");
+    }
+
+    const isPasswordValid = await bcrypt.compare(
+        currentPassword,
+        result.rows[0].password
+    );
+
+    if (!isPasswordValid) {
+        throw new Error("Current password is incorrect");
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    await pool.query(
+        `UPDATE users
+         SET password = $1,
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $2`,
+        [hashedPassword, userId]
+    );
+
+    return true;
+};
+
 module.exports = {
     registerCustomer,
-    registerProvider
+    registerProvider,
+    changePassword
 };

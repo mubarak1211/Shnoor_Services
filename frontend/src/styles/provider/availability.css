@@ -1,0 +1,597 @@
+.provider-availability-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: #211443;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.availability-heading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.availability-heading h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    color: #211443;
+}
+
+.availability-heading p {
+    margin: 7px 0 0;
+    font-size: 14px;
+    color: #77718A;
+    line-height: 1.5;
+}
+
+.save-availability-btn {
+    height: 43px;
+    padding: 0 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #764D79;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.save-availability-btn:hover {
+    background: #603D63;
+}
+
+.save-availability-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.availability-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.8fr);
+    gap: 18px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.availability-main-card,
+.availability-side-card,
+.unavailable-dates-card {
+    width: 100%;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.availability-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.availability-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #F3EDF5;
+    color: #764D79;
+}
+
+.availability-card-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: #211443;
+}
+
+.availability-card-heading p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #77718A;
+    line-height: 1.5;
+}
+
+.working-days-section {
+    padding-bottom: 25px;
+    border-bottom: 1px solid #EEE9F2;
+}
+
+.working-days-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.working-day {
+    min-width: 65px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #E5DDF5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #77718A;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.working-day:hover {
+    border-color: #764D79;
+    color: #764D79;
+    background: #FAF7FB;
+}
+
+.working-day.active {
+    background: #764D79;
+    border-color: #764D79;
+    color: #FFFFFF;
+}
+
+.working-days-hint {
+    margin: 13px 0 0;
+    font-size: 12px;
+    color: #77718A;
+}
+
+.working-hours-section {
+    padding-top: 25px;
+}
+
+.working-hours-fields {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 700px;
+}
+
+.working-hours-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.working-hours-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.working-hours-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #E5DDF5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #211443;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.working-hours-field input:focus {
+    border-color: #764D79;
+    box-shadow: 0 0 0 3px rgba(118, 77, 121, 0.1);
+}
+
+.working-hours-note {
+    margin-top: 18px;
+    padding: 12px 14px;
+    max-width: 700px;
+    border-radius: 8px;
+    background: #F8F4F9;
+    color: #764D79;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.availability-side-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.availability-side-card .availability-card-heading {
+    margin-bottom: 20px;
+}
+
+.duration-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.duration-option {
+    min-width: 0;
+    min-height: 85px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #E5DDF5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #211443;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.duration-option:hover {
+    border-color: #764D79;
+    background: #FAF7FB;
+}
+
+.duration-option strong {
+    font-size: 14px;
+    font-weight: 650;
+    color: #211443;
+}
+
+.duration-option span {
+    font-size: 12px;
+    color: #77718A;
+}
+
+.duration-option.active {
+    border: 1.5px solid #764D79;
+    background: #F7F0F8;
+    box-shadow: 0 0 0 2px rgba(118, 77, 121, 0.06);
+}
+
+.duration-option.active strong,
+.duration-option.active span {
+    color: #764D79;
+}
+
+.duration-display {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 16px;
+    border: 1px solid #E5DDF5;
+    border-radius: 9px;
+    background: #FAF7FB;
+    color: #764D79;
+}
+
+.duration-display strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #211443;
+}
+
+.duration-display span {
+    margin-left: auto;
+    font-size: 12px;
+    color: #77718A;
+}
+
+.availability-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    color: #764D79;
+}
+
+.availability-info svg {
+    min-width: 18px;
+    margin-top: 2px;
+}
+
+.availability-info p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #77718A;
+}
+
+.unavailable-dates-card {
+    margin-bottom: 20px;
+}
+
+.unavailable-date-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    align-items: end;
+    gap: 15px;
+}
+
+.unavailable-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.unavailable-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.unavailable-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #E5DDF5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #211443;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.unavailable-field input::placeholder {
+    color: #A29BAD;
+}
+
+.unavailable-field input:focus {
+    border-color: #764D79;
+    box-shadow: 0 0 0 3px rgba(118, 77, 121, 0.1);
+}
+
+.add-unavailable-btn {
+    height: 43px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #764D79;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-unavailable-btn:hover {
+    background: #603D63;
+}
+
+.add-unavailable-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.unavailable-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.unavailable-date-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 16px;
+    border: 1px solid #E5DDF5;
+    border-radius: 9px;
+    background: #FFFFFF;
+}
+
+.unavailable-date-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.unavailable-date-item strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: #211443;
+}
+
+.unavailable-date-item span {
+    font-size: 12px;
+    color: #77718A;
+}
+
+.unavailable-date-item button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #F4DADA;
+    border-radius: 8px;
+    background: #FFF7F7;
+    color: #EF4444;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.unavailable-date-item button:hover {
+    background: #FEECEC;
+}
+
+.unavailable-date-item button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.empty-unavailable {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px;
+    border: 1px dashed #E5DDF5;
+    border-radius: 9px;
+    color: #A29BAD;
+}
+
+.empty-unavailable p {
+    margin: 0;
+    font-size: 13px;
+    color: #77718A;
+}
+
+.availability-message {
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.availability-message.success {
+    background: #ECFDF5;
+    border: 1px solid #BBF7D0;
+    color: #047857;
+}
+
+.availability-message.error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #DC2626;
+}
+
+.provider-availability-page > p {
+    font-size: 14px;
+    color: #77718A;
+}
+
+@media (max-width: 1100px) {
+    .availability-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .availability-side-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 800px) {
+    .provider-availability-page {
+        padding: 22px 20px;
+    }
+
+    .availability-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .unavailable-date-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .add-unavailable-btn {
+        grid-column: 1 / -1;
+        width: fit-content;
+    }
+}
+
+@media (max-width: 600px) {
+    .provider-availability-page {
+        padding: 18px 14px;
+    }
+
+    .availability-heading h2 {
+        font-size: 21px;
+    }
+
+    .availability-main-card,
+    .availability-side-card,
+    .unavailable-dates-card {
+        padding: 16px;
+    }
+
+    .working-days-list {
+        gap: 8px;
+    }
+
+    .working-day {
+        min-width: 58px;
+        height: 39px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .working-hours-fields {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .duration-options {
+        gap: 9px;
+    }
+
+    .duration-option {
+        min-height: 78px;
+        padding: 12px;
+    }
+
+    .duration-option strong {
+        font-size: 13px;
+    }
+
+    .duration-display {
+        gap: 8px;
+    }
+
+    .duration-display span {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .unavailable-date-form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-unavailable-btn,
+    .save-availability-btn {
+        width: 100%;
+    }
+
+    .add-unavailable-btn {
+        grid-column: auto;
+    }
+}

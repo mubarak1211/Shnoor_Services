@@ -1,3 +1,4 @@
+
 const authService = require("../services/authService");
 const serviceCategoryModel = require("../models/serviceCategory");
 
@@ -74,6 +75,28 @@ const getMe = (req, res) => {
     });
 };
 
+const changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+
+        await authService.changePassword(
+            req.user.id,
+            currentPassword,
+            newPassword
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Password updated successfully"
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message || "Unable to update password"
+        });
+    }
+};
+
 const logout = (req, res, next) => {
     req.logout((error) => {
         if (error) {
@@ -106,5 +129,6 @@ module.exports = {
     registerProvider,
     login,
     getMe,
+    changePassword,
     logout
 };

@@ -1,107 +1,53 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import ProviderLayout from "../../components/provider/ProviderLayout";
 import AppointmentStats from "../../components/provider/appointments/AppointmentStats";
 import AppointmentRequests from "../../components/provider/appointments/AppointmentRequests";
 import AppointmentFilters from "../../components/provider/appointments/AppointmentFilters";
 import AllAppointments from "../../components/provider/appointments/AllAppointments";
+import api from "../../services/api";
 import "../../styles/provider/Appointments.css";
 
-const initialAppointments = [
-    {
-        id: 1,
-        name: "Rohan Das",
-        email: "rohan.das@gmail.com",
-        service: "Consultation",
-        duration: "30 mins",
-        date: "2026-12-28",
-        time: "11:00 AM",
-        token: "SV-1025",
-        status: "PENDING"
-    },
-    {
-        id: 2,
-        name: "Priya Nair",
-        email: "priya.nair@gmail.com",
-        service: "Follow-up",
-        duration: "45 mins",
-        date: "2026-12-29",
-        time: "10:00 AM",
-        token: "SV-1031",
-        status: "PENDING"
-    },
-    {
-        id: 3,
-        name: "Sneha Kapoor",
-        email: "sneha.kapoor@gmail.com",
-        service: "Consultation",
-        duration: "30 mins",
-        date: "2026-12-28",
-        time: "09:00 AM",
-        token: "SV-1024",
-        status: "CONFIRMED"
-    },
-    {
-        id: 4,
-        name: "Arjun Mehta",
-        email: "arjun.mehta@gmail.com",
-        service: "Consultation",
-        duration: "30 mins",
-        date: "2026-12-29",
-        time: "04:00 PM",
-        token: "SV-1026",
-        status: "CONFIRMED"
-    },
-    {
-        id: 5,
-        name: "Diya Nair",
-        email: "diya.nair@gmail.com",
-        service: "Follow-up",
-        duration: "45 mins",
-        date: "2026-12-30",
-        time: "10:30 AM",
-        token: "SV-1027",
-        status: "CONFIRMED"
-    },
-    {
-        id: 6,
-        name: "Meera Iyer",
-        email: "meera.iyer@gmail.com",
-        service: "Consultation",
-        duration: "30 mins",
-        date: "2026-12-26",
-        time: "11:00 AM",
-        token: "SV-1029",
-        status: "COMPLETED"
-    },
-    {
-        id: 7,
-        name: "Rahul Verma",
-        email: "rahul.verma@gmail.com",
-        service: "Follow-up",
-        duration: "45 mins",
-        date: "2026-12-26",
-        time: "03:00 PM",
-        token: "SV-1030",
-        status: "COMPLETED"
-    },
-    {
-        id: 8,
-        name: "Karthik Reddy",
-        email: "karthik.reddy@gmail.com",
-        service: "Consultation",
-        duration: "30 mins",
-        date: "2026-12-25",
-        time: "02:00 PM",
-        token: "SV-1028",
-        status: "CANCELLED"
-    }
-];
+const getTodayIST = () => {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+};
 
 function Appointments() {
-    const [appointments, setAppointments] = useState(initialAppointments);
+    const [appointments, setAppointments] = useState([]);
     const [activeFilter, setActiveFilter] = useState("All");
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    const today = "2026-12-28";
+    const today = getTodayIST();
+
+    const fetchAppointments = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await api.get("/provider/appointments");
+
+            setAppointments(
+                response.data.data.appointments || []
+            );
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                "Failed to fetch appointments"
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchAppointments();
+    }, []);
 
     const pendingAppointments = appointments.filter(
         (appointment) => appointment.status === "PENDING"
@@ -125,18 +71,39 @@ function Appointments() {
         ).length,
 
         cancelled: appointments.filter(
-            (appointment) => appointment.status === "CANCELLED"
+            (appointment) =>
+                ["CANCELLED", "REJECTED"].includes(appointment.status)
         ).length
     };
 
-    const updateAppointmentStatus = (id, status) => {
-        setAppointments((previousAppointments) =>
-            previousAppointments.map((appointment) =>
-                appointment.id === id
-                    ? { ...appointment, status }
-                    : appointment
-            )
-        );
+    const updateAppointmentStatus = async (id, status) => {
+        const endpoints = {
+            CONFIRMED: "confirm",
+            REJECTED: "reject",
+            COMPLETED: "complete",
+            CANCELLED: "cancel"
+        };
+
+        try {
+            setError("");
+
+            await api.put(
+                `/provider/appointments/${id}/${endpoints[status]}`
+            );
+
+            setAppointments((previousAppointments) =>
+                previousAppointments.map((appointment) =>
+                    appointment.id === id
+                        ? { ...appointment, status }
+                        : appointment
+                )
+            );
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                "Failed to update appointment"
+            );
+        }
     };
 
     return (
@@ -152,34 +119,46 @@ function Appointments() {
                     </div>
                 </div>
 
-                <AppointmentStats stats={stats} />
+                {error && (
+                    <p className="appointments-error">
+                        {error}
+                    </p>
+                )}
 
-                <AppointmentRequests
-                    appointments={pendingAppointments}
-                    onConfirm={(id) =>
-                        updateAppointmentStatus(id, "CONFIRMED")
-                    }
-                    onReject={(id) =>
-                        updateAppointmentStatus(id, "REJECTED")
-                    }
-                />
+                {loading ? (
+                    <p>Loading appointments...</p>
+                ) : (
+                    <>
+                        <AppointmentStats stats={stats} />
 
-                <AppointmentFilters
-                    activeFilter={activeFilter}
-                    setActiveFilter={setActiveFilter}
-                />
+                        <AppointmentRequests
+                            appointments={pendingAppointments}
+                            onConfirm={(id) =>
+                                updateAppointmentStatus(id, "CONFIRMED")
+                            }
+                            onReject={(id) =>
+                                updateAppointmentStatus(id, "REJECTED")
+                            }
+                        />
 
-                <AllAppointments
-                    appointments={appointments}
-                    activeFilter={activeFilter}
-                    today={today}
-                    onComplete={(id) =>
-                        updateAppointmentStatus(id, "COMPLETED")
-                    }
-                    onCancel={(id) =>
-                        updateAppointmentStatus(id, "CANCELLED")
-                    }
-                />
+                        <AppointmentFilters
+                            activeFilter={activeFilter}
+                            setActiveFilter={setActiveFilter}
+                        />
+
+                        <AllAppointments
+                            appointments={appointments}
+                            activeFilter={activeFilter}
+                            today={today}
+                            onComplete={(id) =>
+                                updateAppointmentStatus(id, "COMPLETED")
+                            }
+                            onCancel={(id) =>
+                                updateAppointmentStatus(id, "CANCELLED")
+                            }
+                        />
+                    </>
+                )}
 
             </div>
         </ProviderLayout>

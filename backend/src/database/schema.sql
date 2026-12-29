@@ -1,3 +1,4 @@
+
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
@@ -22,6 +23,7 @@ CREATE TABLE users (
     email VARCHAR(150) UNIQUE NOT NULL,
     phone VARCHAR(15),
     password TEXT NOT NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -183,13 +185,38 @@ CREATE TABLE provider_unavailability (
 );
 
 
+-- Maintains a separate daily token counter for each provider
+
+CREATE TABLE provider_daily_tokens (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    provider_id BIGINT NOT NULL,
+    appointment_date DATE NOT NULL,
+    last_token_number INTEGER NOT NULL DEFAULT 0
+        CHECK (last_token_number >= 0),
+
+    CONSTRAINT fk_daily_token_provider
+        FOREIGN KEY (provider_id)
+        REFERENCES provider_info(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT unique_provider_daily_token
+        UNIQUE (provider_id, appointment_date)
+);
+
+
 CREATE TABLE appointments (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     provider_id BIGINT NOT NULL,
     provider_service_id BIGINT NOT NULL,
+
+    appointment_date DATE NOT NULL,
+    token_number INTEGER NOT NULL
+        CHECK (token_number > 0),
+
     appointment_start TIMESTAMPTZ NOT NULL,
     appointment_end TIMESTAMPTZ NOT NULL,
+
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING'
         CHECK (
             status IN (
@@ -200,6 +227,7 @@ CREATE TABLE appointments (
                 'COMPLETED'
             )
         ),
+
     customer_note TEXT,
     cancellation_reason TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -224,7 +252,10 @@ CREATE TABLE appointments (
         CHECK (appointment_end > appointment_start),
 
     CONSTRAINT unique_appointment_details
-        UNIQUE (id, customer_id, provider_id)
+        UNIQUE (id, customer_id, provider_id),
+
+    CONSTRAINT unique_provider_appointment_token
+        UNIQUE (provider_id, appointment_date, token_number)
 );
 
 
@@ -302,8 +333,5 @@ CREATE TABLE activity_logs (
         REFERENCES users(id)
         ON DELETE SET NULL
 );
-
-ALTER TABLE users
-ADD COLUMN is_active BOOLEAN DEFAULT TRUE NOT NULL;
 
 COMMIT;

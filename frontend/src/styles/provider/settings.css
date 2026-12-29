@@ -1,0 +1,299 @@
+.provider-settings-page {
+    width: 100%;
+    color: #211443;
+    font-family: inherit;
+}
+
+.settings-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.settings-page-heading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #211443;
+}
+
+.settings-page-heading p {
+    margin: 0;
+    color: #77718A;
+    font-size: 14px;
+}
+
+.settings-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.settings-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.settings-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.settings-card-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #211443;
+    margin: 0 0 6px;
+}
+
+.settings-card-header p {
+    font-size: 13px;
+    color: #77718A;
+    margin: 0;
+}
+
+.settings-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #F5F1F5;
+    color: #764D79;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 35px;
+}
+
+.settings-info-item label,
+.settings-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #77718A;
+    margin-bottom: 9px;
+}
+
+.settings-info-item p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #211443;
+    margin: 0;
+    word-break: break-word;
+}
+
+.settings-status {
+    display: inline-flex;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-status.active {
+    background: #E8F8F0;
+    color: #10B981;
+}
+
+.settings-status.inactive {
+    background: #FDECEC;
+    color: #EF4444;
+}
+
+.settings-password-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.settings-field {
+    min-width: 0;
+}
+
+.password-input-wrapper {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #E5DDF5;
+    border-radius: 8px;
+    color: #77718A;
+    transition: border-color 0.2s;
+}
+
+.password-input-wrapper:focus-within {
+    border-color: #764D79;
+}
+
+.password-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #211443;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.password-input-wrapper input::placeholder {
+    color: #A29BAC;
+}
+
+.password-input-wrapper button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #77718A;
+    cursor: pointer;
+}
+
+.settings-save-btn {
+    margin-top: 22px;
+    height: 42px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 8px;
+    background: #764D79;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.settings-save-btn:hover {
+    background: #603D63;
+}
+
+.settings-save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.settings-message {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.settings-message.success {
+    background: #E8F8F0;
+    color: #0D9363;
+}
+
+.settings-message.error {
+    background: #FDECEC;
+    color: #D94343;
+}
+
+.settings-logout-card .settings-card-header {
+    margin-bottom: 18px;
+}
+
+.logout-icon {
+    background: #FDECEC;
+    color: #EF4444;
+}
+
+.settings-logout-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #E5DDF5;
+}
+
+.settings-logout-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    color: #211443;
+}
+
+.settings-logout-content p {
+    font-size: 13px;
+    color: #77718A;
+    margin: 0;
+}
+
+.settings-logout-btn {
+    height: 40px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #F1CACA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #DC4444;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.settings-logout-btn:hover {
+    background: #FDECEC;
+}
+
+.settings-logout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.settings-loading {
+    padding: 35px;
+    text-align: center;
+    color: #77718A;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .settings-card {
+        padding: 19px;
+    }
+
+    .settings-info-grid,
+    .settings-password-fields {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .settings-logout-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-page-heading h2 {
+        font-size: 21px;
+    }
+
+    .settings-card-header h3 {
+        font-size: 16px;
+    }
+
+    .settings-logout-btn {
+        width: 100%;
+    }
+}

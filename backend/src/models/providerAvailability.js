@@ -1,7 +1,11 @@
-
 const pool = require("../config/db");
 
-const createAvailability = async (provider_id, day_of_week, start_time, end_time) => {
+const createAvailability = async (
+    provider_id,
+    day_of_week,
+    start_time,
+    end_time
+) => {
     const query = `
         INSERT INTO provider_availability
         (provider_id, day_of_week, start_time, end_time)
@@ -99,11 +103,51 @@ const deleteAvailability = async (id) => {
     return result.rows[0];
 };
 
+const replaceProviderAvailability = async (
+    provider_id,
+    workingDays,
+    start_time,
+    end_time
+) => {
+    const client = await pool.connect();
+
+    try {
+        await client.query("BEGIN");
+
+        await client.query(
+            `DELETE FROM provider_availability WHERE provider_id = $1`,
+            [provider_id]
+        );
+
+        for (const day of workingDays) {
+            await client.query(
+                `
+                INSERT INTO provider_availability
+                (provider_id, day_of_week, start_time, end_time, is_available)
+                VALUES ($1, $2, $3, $4, TRUE)
+                `,
+                [provider_id, day, start_time, end_time]
+            );
+        }
+
+        await client.query("COMMIT");
+
+        return await getProviderAvailability(provider_id);
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+    } finally {
+        client.release();
+    }
+};
+
 module.exports = {
     createAvailability,
     getProviderAvailability,
     getActiveProviderAvailability,
     findAvailabilityById,
     updateAvailability,
-    deleteAvailability
+    deleteAvailability,
+    replaceProviderAvailability
 };

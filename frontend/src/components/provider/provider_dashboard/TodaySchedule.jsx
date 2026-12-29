@@ -1,90 +1,77 @@
-import { ChevronRight, ArrowRight } from "lucide-react";
 
-const appointments = [
-    {
-        time: "09:00 AM",
-        customer: "Sneha Kapoor",
-        service: "Consultation",
-        status: "Confirmed"
-    },
-    {
-        time: "11:00 AM",
-        customer: "Rohan Das",
-        service: "Follow-up",
-        status: "Pending"
-    },
-    {
-        time: "04:00 PM",
-        customer: "Arjun Mehta",
-        service: "Consultation",
-        status: "Confirmed"
-    },
-    {
-        time: "05:00 PM",
-        customer: "Meera Iyer",
-        service: "Consultation",
-        status: "Confirmed"
-    },
-    {
-        time: "05:30 PM",
-        customer: "Vikram Singh",
-        service: "Follow-up",
-        status: "Pending"
-    },
-    {
-        time: "06:00 PM",
-        customer: "Ananya Rao",
-        service: "Consultation",
-        status: "Confirmed"
-    }
-];
+import { CalendarCheck, ArrowRight } from "lucide-react";
 
-function TodaySchedule() {
+function TodaySchedule({ appointments = [] }) {
+    const today = new Date().toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "long",
+        day: "2-digit",
+        month: "long"
+    });
+
+    const formatTime = (date) => {
+        return new Date(date).toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        });
+    };
+
+    const formatStatus = (status) => {
+        return status.charAt(0) + status.slice(1).toLowerCase();
+    };
+
     return (
         <div className="provider-schedule-card">
-
             <div className="provider-schedule-heading">
                 <div>
                     <h3>Today's Schedule</h3>
-                    <p>Dec 18, 2026 · Friday</p>
+                    <p>{today}</p>
                 </div>
-
-                <button className="schedule-view-btn">
-                    View Schedule
-                    <ArrowRight size={15} />
-                </button>
             </div>
 
-            <div className="provider-schedule-list">
-
-                {appointments.map((item, index) => (
-                    <div className="provider-schedule-item" key={index}>
-
-                        <span className="schedule-time">
-                            {item.time}
-                        </span>
-
-                        <div className="schedule-customer">
-                            <h4>{item.customer}</h4>
-                            <p>{item.service}</p>
-                        </div>
-
-                        <span
-                            className={`schedule-status ${item.status.toLowerCase()}`}
-                        >
-                            {item.status}
-                        </span>
-
-                        <ChevronRight
-                            size={17}
-                            className="schedule-arrow"
-                        />
-
+            {appointments.length === 0 ? (
+                <div className="schedule-empty-state">
+                    <div className="schedule-empty-icon">
+                        <CalendarCheck size={36} strokeWidth={1.6} />
                     </div>
-                ))}
 
-            </div>
+                    <h3>Your day is looking clear!</h3>
 
+                    <p>
+                        You don't have any appointments scheduled for today.
+                    </p>
+
+                    <span>
+                        Enjoy your free time or check your upcoming bookings.
+                    </span>
+                </div>
+            ) : (
+                <div className="provider-schedule-list">
+                    {appointments.map((appointment) => (
+                        <div
+                            className="provider-schedule-item"
+                            key={appointment.id}
+                        >
+                            <div className="schedule-time">
+                                {formatTime(appointment.appointment_start)}
+                            </div>
+
+                            <div className="schedule-customer">
+                                <h4>{appointment.customer_name}</h4>
+                                <p>{appointment.service_name || "Appointment"}</p>
+                            </div>
+
+                            <span className={`schedule-status ${appointment.status.toLowerCase()}`}>
+                                {formatStatus(appointment.status)}
+                            </span>
+
+                            <ArrowRight size={17} className="schedule-arrow" />
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

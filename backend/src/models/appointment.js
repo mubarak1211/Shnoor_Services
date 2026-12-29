@@ -27,10 +27,8 @@ const getProviderServices = async (providerId) => {
     `;
 
     const result = await pool.query(query, [providerId]);
-
     return result.rows;
 };
-
 
 const getAvailableSlots = async (providerServiceId, date, db = pool) => {
     const query = `
@@ -87,7 +85,6 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
         FROM slots
         CROSS JOIN provider_service ps
         WHERE slots.slot_start > CURRENT_TIMESTAMP
-
           AND NOT EXISTS (
               SELECT 1
               FROM provider_unavailability pu
@@ -95,7 +92,6 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
                 AND tstzrange(pu.start_at, pu.end_at, '[)')
                     && tstzrange(slots.slot_start, slots.slot_end, '[)')
           )
-
           AND NOT EXISTS (
               SELECT 1
               FROM appointments a
@@ -107,15 +103,12 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
                     '[)'
                 ) && tstzrange(slots.slot_start, slots.slot_end, '[)')
           )
-
         ORDER BY slots.slot_start
     `;
 
     const result = await db.query(query, [providerServiceId, date]);
-
     return result.rows;
 };
-
 
 const createAppointment = async (
     customerId,
@@ -129,8 +122,7 @@ const createAppointment = async (
         await client.query("BEGIN");
 
         const providerQuery = `
-            SELECT
-                pi.id AS provider_id
+            SELECT pi.id AS provider_id
             FROM provider_services ps
             JOIN provider_info pi ON ps.provider_id = pi.id
             WHERE ps.id = $1
@@ -164,9 +156,9 @@ const createAppointment = async (
             client
         );
 
-        const selectedSlot = availableSlots.find((slot) => {
-            return new Date(slot.slot_start).getTime() === requestedStart.getTime();
-        });
+        const selectedSlot = availableSlots.find((slot) =>
+            new Date(slot.slot_start).getTime() === requestedStart.getTime()
+        );
 
         if (!selectedSlot) {
             throw new Error("SLOT_UNAVAILABLE");
@@ -196,7 +188,6 @@ const createAppointment = async (
         ]);
 
         await client.query("COMMIT");
-
         return result.rows[0];
 
     } catch (error) {
@@ -213,9 +204,134 @@ const createAppointment = async (
     }
 };
 
+const getProviderAppointments = async (providerId) => {
+    const query = `
+        SELECT
+            a.id,
+            a.customer_id,
+            a.provider_id,
+            a.provider_service_id,
+            a.appointment_start,
+            a.appointment_end,
+            a.status,
+            a.customer_note,
+            a.cancellation_reason,
+
+            u.full_name AS name,
+            u.email,
+            u.phone,
+
+            COALESCE(s.name, 'Service') AS service,
+
+            CONCAT(
+                ROUND(
+                    EXTRACT(
+                        EPOCH FROM (
+                            a.appointment_end - a.appointment_start
+                        )
+                    ) / 60
+                ),
+                ' mins'
+            ) AS duration,
+
+            TO_CHAR(
+                a.appointment_start AT TIME ZONE 'Asia/Kolkata',
+                'YYYY-MM-DD'
+            ) AS date,
+
+            TO_CHAR(
+                a.appointment_start AT TIME ZONE 'Asia/Kolkata',
+                'HH12:MI AM'
+            ) AS time
+
+        FROM appointments a
+
+        JOIN customer_info ci
+            ON a.customer_id = ci.id
+
+        JOIN users u
+            ON ci.user_id = u.id
+
+        LEFT JOIN provider_services ps
+            ON a.provider_service_id = ps.id
+            AND a.provider_id = ps.provider_id
+
+        LEFT JOIN services s
+            ON ps.service_id = s.id
+
+        WHERE a.provider_id = $1
+
+        ORDER BY a.appointment_start DESC
+    `;
+
+    const result = await pool.query(query, [providerId]);
+
+    return result.rows;
+};
+
+const updateProviderAppointmentStatus = async (
+    appointmentId,
+    providerId,
+    newStatus
+) => {
+    const allowedTransitions = {
+        CONFIRMED: "PENDING",
+        REJECTED: "PENDING",
+        COMPLETED: "CONFIRMED",
+        CANCELLED: "CONFIRMED"
+    };
+
+    const expectedStatus = allowedTransitions[newStatus];
+
+    if (!expectedStatus) {
+        throw new Error("INVALID_STATUS");
+    }
+
+    const query = `
+        UPDATE appointments
+        SET
+            status = $3,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = $1
+          AND provider_id = $2
+          AND status = $4
+        RETURNING *
+    `;
+
+    const result = await pool.query(query, [
+        appointmentId,
+        providerId,
+        newStatus,
+        expectedStatus
+    ]);
+
+    if (result.rowCount > 0) {
+        return result.rows[0];
+    }
+
+    const existingQuery = `
+        SELECT id, status
+        FROM appointments
+        WHERE id = $1
+          AND provider_id = $2
+    `;
+
+    const existingResult = await pool.query(existingQuery, [
+        appointmentId,
+        providerId
+    ]);
+
+    if (existingResult.rowCount === 0) {
+        throw new Error("APPOINTMENT_NOT_FOUND");
+    }
+
+    throw new Error("INVALID_STATUS_TRANSITION");
+};
 
 module.exports = {
     getProviderServices,
     getAvailableSlots,
-    createAppointment
+    createAppointment,
+    getProviderAppointments,
+    updateProviderAppointmentStatus
 };

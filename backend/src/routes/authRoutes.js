@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -41,6 +42,12 @@ router.get(
     "/me",
     authMiddleware,
     authController.getMe
+);
+
+router.put(
+    "/change-password",
+    authMiddleware,
+    authController.changePassword
 );
 
 module.exports = router;

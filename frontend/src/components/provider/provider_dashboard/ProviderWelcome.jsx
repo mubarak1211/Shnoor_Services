@@ -1,10 +1,11 @@
+
 import { CalendarDays } from "lucide-react";
 
-function ProviderWelcome() {
+function ProviderWelcome({ name }) {
     return (
         <div className="provider-welcome">
             <div>
-                <h2>Welcome back, Dr. Priya Sharma!</h2>
+                <h2>Welcome back, {name || "Provider"}!</h2>
                 <p>Manage your appointments and schedule with ease.</p>
             </div>
 
