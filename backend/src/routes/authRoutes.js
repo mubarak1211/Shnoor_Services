@@ -3,14 +3,44 @@ const router = express.Router();
 
 const passport = require("../config/passport");
 const authController = require("../controllers/authController");
-const authMiddleware =  require("../middlewares/authMiddleware");
+const authMiddleware = require("../middlewares/authMiddleware");
 
-router.post("/register", authController.register);
+const validateCustomerRegistration = require("../validators/validateCustomerRegistration.js");
+const validateProviderRegistration = require("../validators/validateProviderRegistration.js");
 
-router.post("/login",passport.authenticate("local"),authController.login);
+router.get(
+    "/categories/active",
+    authController.getActiveCategories
+);
 
-router.post("/logout",authMiddleware,authController.logout);
+router.post(
+    "/customer/register",
+    validateCustomerRegistration,
+    authController.registerCustomer
+);
 
-router.get("/me",authMiddleware,authController.getMe);
+router.post(
+    "/provider/register",
+    validateProviderRegistration,
+    authController.registerProvider
+);
+
+router.post(
+    "/login",
+    passport.authenticate("local"),
+    authController.login
+);
+
+router.post(
+    "/logout",
+    authMiddleware,
+    authController.logout
+);
+
+router.get(
+    "/me",
+    authMiddleware,
+    authController.getMe
+);
 
 module.exports = router;

@@ -77,7 +77,9 @@ function Login(){
 
                 <p className="register-text">
                     Don't have an account?
-                    <Link to="/auth/register"> Register</Link>
+                    <Link to="/#register">
+                        Register
+                    </Link>
                 </p>
             </div>
         </div>

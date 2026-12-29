@@ -1,5 +1,5 @@
 import {NavLink,useNavigate} from "react-router-dom";
-import {LayoutDashboard,BriefcaseBusiness,Users,CalendarDays,ChartNoAxesCombined,HandCoins,Settings,LogOut,X} from "lucide-react";
+import {LayoutDashboard,BriefcaseBusiness,Users,CalendarDays,ChartNoAxesCombined,Tags,Settings,LogOut,X} from "lucide-react";
 import {useAuth} from "../../context/AuthContext";
 
 function AdminSidebar({sidebarOpen,setSidebarOpen}){
@@ -38,6 +38,11 @@ function AdminSidebar({sidebarOpen,setSidebarOpen}){
                     <span>Service Providers</span>
                 </NavLink>
 
+                <NavLink to="/admin/categories"  className="sidebar-link" onClick={() => setSidebarOpen(false)}>
+                    <Tags size={20} />
+                    <span>Service Categories</span>
+                </NavLink>
+
                 <NavLink to="/admin/customers" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
                     <Users size={20}  />
                     <span>Customers</span>
@@ -51,11 +56,6 @@ function AdminSidebar({sidebarOpen,setSidebarOpen}){
                 <NavLink to="/admin/analytics" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
                     <ChartNoAxesCombined size={20}  />
                     <span>Analytics</span>
-                </NavLink>
-
-                <NavLink to="/admin/commissions" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-                    <HandCoins size={20}  />
-                    <span>Commissions</span>
                 </NavLink>
 
                 <NavLink to="/admin/settings" className="sidebar-link" onClick={() => setSidebarOpen(false)}>

@@ -1,26 +1,69 @@
-
-import { useEffect } from "react";
-import CustomerLayout from "../../components/customer/customerLayout";
+import { useEffect, useState } from "react";
+import CustomerLayout from "../../components/customer/CustomerLayout";
+import ProfileCard from "../../components/customer/my_profile/ProfileCard";
+import PersonalDetails from "../../components/customer/my_profile/PersonalDetails";
 import api from "../../services/api";
+import "../../styles/customer/profile.css";
 
 function Profile() {
+    const [profile, setProfile] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchProfile = async () => {
             try {
                 const response = await api.get("/customer/profile");
-                console.log(response.data);
+
+                setProfile(response.data.data.profile);
+
             } catch (error) {
-                console.error("Profile error:", error);
+                setError(
+                    error.response?.data?.message ||
+                    "Failed to load profile."
+                );
+            } finally {
+                setLoading(false);
             }
         };
 
         fetchProfile();
     }, []);
 
+    const handleProfileUpdate = (updatedProfile) => {
+        setProfile((currentProfile) => ({
+            ...currentProfile,
+            ...updatedProfile
+        }));
+    };
+
     return (
         <CustomerLayout>
-            <h2>Profile</h2>
+            <div className="customer-profile-page">
+
+                <div className="profile-heading">
+                    <h2>My Profile</h2>
+                    <p>Manage your personal information.</p>
+                </div>
+
+                {loading ? (
+                    <p>Loading profile...</p>
+                ) : error ? (
+                    <p>{error}</p>
+                ) : profile ? (
+                    <div className="profile-content">
+
+                        <ProfileCard profile={profile} />
+
+                        <PersonalDetails
+                            profile={profile}
+                            onProfileUpdate={handleProfileUpdate}
+                        />
+
+                    </div>
+                ) : null}
+
+            </div>
         </CustomerLayout>
     );
 }

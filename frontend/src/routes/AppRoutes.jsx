@@ -1,19 +1,27 @@
 import {Routes,Route} from "react-router-dom";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
 
-import AdminRoutes from "./adminRoutes";
+import AdminRoutes from "./AdminRoutes";
 import ProviderRoutes from "./ProviderRoutes";
 import CustomerRoutes from "./CusomerRoutes";
 
 import ProtectedRoute from "./ProtectedRoute";
 
+import LandingPage from "../pages/LandingPage";
+import CustomerRegister from "../pages/CustomerRegister";
+import ProviderRegister from "../pages/ProviderRegister";
+import Login from "../pages/Login";
+
+
+
 function AppRoutes() {
     return (
         <Routes>
 
+            <Route path="/" element={<LandingPage />}/>
+
             <Route path="/auth/login" element={<Login />} />
-            <Route path="/auth/register" element={<Register />} />
+            <Route path="/auth/customer/register" element={<CustomerRegister />} />
+            <Route path="/auth/provider/register" element={<ProviderRegister />} />
 
             <Route element={<ProtectedRoute allowedRole="3" />}>
                 <Route path="/customer/*" element={<CustomerRoutes />} />

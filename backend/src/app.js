@@ -12,6 +12,7 @@ const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const providerRoutes = require("./routes/providerRoutes");
 const customerRoutes = require("./routes/customerRoutes");
+const appointmentRoutes = require("./routes/appointmentRoutes");
 
 
 const errorMiddleware = require("./middlewares/errorMiddleware");
@@ -60,6 +61,7 @@ app.use("/admin", adminRoutes);
 app.use("/provider", providerRoutes);
 app.use("/customer", customerRoutes);
 
+app.use("/appointments", appointmentRoutes);
 
 
 app.use(errorMiddleware);

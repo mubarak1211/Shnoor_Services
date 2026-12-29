@@ -1,0 +1,534 @@
+.admin-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Dashboard Heading */
+
+.dashboard-heading h2 {
+    margin: 0;
+    color: #211443;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dashboard-heading p {
+    margin: 7px 0 0;
+    color: #77718A;
+    font-size: 14px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(33, 20, 67, 0.04);
+    transition: 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(33, 20, 67, 0.08);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.stat-icon.purple {
+    background: #F0E7F2;
+    color: #764D79;
+}
+
+.stat-icon.blue {
+    background: #E8F0FE;
+    color: #4285D4;
+}
+
+.stat-icon.green {
+    background: #E5F5EC;
+    color: #269B61;
+}
+
+.stat-icon.orange {
+    background: #FFF0E2;
+    color: #E58A36;
+}
+
+.stat-details p {
+    margin: 0 0 8px;
+    color: #77718A;
+    font-size: 13px;
+}
+
+.stat-details h3 {
+    margin: 0;
+    color: #211443;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Dashboard Cards */
+
+.dashboard-middle,
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(33, 20, 67, 0.04);
+}
+
+.dashboard-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-card-heading h3 {
+    margin: 0;
+    color: #211443;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dashboard-card-heading p {
+    margin: 6px 0 0;
+    color: #77718A;
+    font-size: 12px;
+}
+
+.view-all {
+    color: #764D79;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Activity Overview Chart */
+
+.activity-total {
+    padding: 7px 10px;
+    background: #F5F1F5;
+    color: #764D79;
+    border-radius: 7px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.activity-chart {
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 15px;
+    padding-top: 15px;
+}
+
+.activity-bar-item {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.activity-count {
+    color: #77718A;
+    font-size: 11px;
+}
+
+.activity-bar-wrapper {
+    width: 100%;
+    height: 155px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #F8F6FA;
+    border-radius: 7px 7px 0 0;
+}
+
+.activity-bar {
+    width: 55%;
+    min-height: 5px;
+    background: #96739A;
+    border-radius: 7px 7px 0 0;
+    transition: 0.3s ease;
+}
+
+.activity-bar-item:nth-child(6) .activity-bar {
+    background: #764D79;
+}
+
+.activity-bar:hover {
+    background: #301F3E;
+}
+
+.activity-day {
+    color: #77718A;
+    font-size: 11px;
+}
+
+/* Appointment Status */
+
+.status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #514A60;
+    font-size: 13px;
+}
+
+.status-info span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-info strong {
+    color: #211443;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.status-dot.pending {
+    background: #E9A23B;
+}
+
+.status-dot.confirmed {
+    background: #4285D4;
+}
+
+.status-dot.completed {
+    background: #269B61;
+}
+
+.status-dot.cancelled {
+    background: #DC6262;
+}
+
+.status-dot.rejected {
+    background: #96739A;
+}
+
+.status-progress {
+    width: 100%;
+    height: 7px;
+    background: #F1EEF3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.status-progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.status-progress-fill.pending {
+    background: #E9A23B;
+}
+
+.status-progress-fill.confirmed {
+    background: #4285D4;
+}
+
+.status-progress-fill.completed {
+    background: #269B61;
+}
+
+.status-progress-fill.cancelled {
+    background: #DC6262;
+}
+
+.status-progress-fill.rejected {
+    background: #96739A;
+}
+
+/* Recent Activities */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.recent-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F0ECF2;
+}
+
+.recent-activity-item:first-child {
+    padding-top: 0;
+}
+
+.recent-activity-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.activity-avatar,
+.provider-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.activity-avatar.booking {
+    background: #F0E7F2;
+    color: #764D79;
+}
+
+.activity-avatar.customer {
+    background: #E8F0FE;
+    color: #4285D4;
+}
+
+.activity-avatar.confirmed {
+    background: #E5F5EC;
+    color: #269B61;
+}
+
+.activity-avatar.provider {
+    background: #FFF0E2;
+    color: #E58A36;
+}
+
+.activity-avatar.cancelled {
+    background: #FCEAEA;
+    color: #DC6262;
+}
+
+.recent-activity-details {
+    min-width: 0;
+}
+
+.recent-activity-details p {
+    margin: 0;
+    color: #77718A;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.recent-activity-details strong {
+    color: #211443;
+    font-weight: 600;
+}
+
+.recent-activity-details span {
+    display: block;
+    margin-top: 4px;
+    color: #9992A3;
+    font-size: 11px;
+}
+
+/* Top Providers */
+
+.provider-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.provider-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F0ECF2;
+}
+
+.provider-item:first-child {
+    padding-top: 0;
+}
+
+.provider-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.provider-rank {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1F5;
+    color: #764D79;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.provider-avatar {
+    background: #F0E7F2;
+    color: #764D79;
+}
+
+.provider-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.provider-details h4 {
+    margin: 0;
+    color: #211443;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.provider-details p {
+    margin: 5px 0 0;
+    color: #77718A;
+    font-size: 11px;
+}
+
+.provider-performance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.provider-performance strong {
+    color: #E9A23B;
+    font-size: 12px;
+}
+
+.provider-performance span {
+    color: #77718A;
+    font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-middle,
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-dashboard {
+        gap: 18px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dashboard-stat-card,
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .dashboard-card-heading {
+        align-items: flex-start;
+    }
+
+    .activity-chart {
+        gap: 7px;
+    }
+
+    .activity-total {
+        font-size: 10px;
+    }
+}
+
+.appointment-status {
+    background: #FFFFFF !important;
+    border: 1px solid #E5DDF5;
+}
+
+.dashboard-middle > .dashboard-card {
+    padding: 22px 28px;
+    background: #FFFFFF;
+    border: 1px solid #E5DDF5;
+    border-radius: 12px;
+}
+
+.dashboard-middle .dashboard-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-bottom: 25px;
+}
+
+.dashboard-middle .dashboard-card-heading h3 {
+    margin: 0;
+    line-height: 22px;
+}
+
+.dashboard-middle .dashboard-card-heading p {
+    margin: 6px 0 0;
+    line-height: 18px;
+}
+
+.appointment-status {
+    background: #FFFFFF;
+}
+
+.status-list {
+    margin-top: 0;
+}

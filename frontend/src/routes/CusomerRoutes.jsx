@@ -1,5 +1,5 @@
 import {Routes,Route} from "react-router-dom"
-import "../styles/customer.css"
+import "../styles/customer/customer.css"
 
 import BookAppointment from "../pages/customer/BookAppointments";
 import BrowseServices from "../pages/customer/BrowseServices";

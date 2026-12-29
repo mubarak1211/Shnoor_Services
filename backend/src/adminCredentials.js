@@ -1,10 +1,19 @@
-require("dotenv").config();
+const path = require("path");
+
+require("dotenv").config({
+    path: path.resolve(__dirname, "../.env")
+});
+
 const bcrypt = require("bcrypt");
 const userModel = require("./models/User");
 const pool = require("./config/db");
 
-const createAdmin = async()=>{
+const createAdmin = async () => {
     try {
+        if (!process.env.DB_PASSWORD) {
+            throw new Error("DB_PASSWORD is not loaded from backend/.env");
+        }
+
         const ADMIN_NAME = "boss";
         const ADMIN_EMAIL = "boss@gmail.com";
         const ADMIN_PHONE = "1234567890";

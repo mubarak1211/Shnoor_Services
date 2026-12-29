@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AdminSidebar from "./AdminSidebar";
 import AdminHeader from "./AdminHeader";
-import "../../styles/admin.css";
 
 function AdminLayout({ children }) {
 

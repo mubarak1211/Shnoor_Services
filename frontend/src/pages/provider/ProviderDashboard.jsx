@@ -3,6 +3,13 @@ import { useEffect } from "react";
 import ProviderLayout from "../../components/provider/ProviderLayout";
 import api from "../../services/api";
 
+import ProviderWelcome from "../../components/provider/provider_dashboard/ProviderWelcome";
+import ProviderStats from "../../components/provider/provider_dashboard/ProviderStats";
+import TodaySchedule from "../../components/provider/provider_dashboard/TodaySchedule";
+import ScheduleSummary from "../../components/provider/provider_dashboard/ScheduleSummary";
+
+import "../../styles/provider/providerDashboard.css";
+
 function ProviderDashboard() {
 
     useEffect(() => {
@@ -20,7 +27,18 @@ function ProviderDashboard() {
 
     return (
         <ProviderLayout>
-            <h2>Provider Dashboard</h2>
+            <div className="provider-dashboard">
+
+                <ProviderWelcome />
+
+                <ProviderStats />
+
+                <div className="provider-dashboard-bottom">
+                    <TodaySchedule />
+                    <ScheduleSummary />
+                </div>
+
+            </div>
         </ProviderLayout>
     );
 }

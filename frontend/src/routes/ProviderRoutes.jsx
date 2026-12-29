@@ -1,5 +1,5 @@
 import {Routes,Route} from "react-router-dom";
-import "../styles/provider.css"
+import "../styles/provider/provider.css"
 
 import ProviderDashboard from "../pages/provider/ProviderDashboard";
 import MySchedule from "../pages/provider/MySchedule";

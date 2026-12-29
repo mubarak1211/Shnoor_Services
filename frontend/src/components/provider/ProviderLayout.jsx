@@ -1,4 +1,4 @@
-import {useState} from "react";
+import { useState } from "react";
 import ProviderSidebar from "./ProviderSidebar";
 import ProviderHeader from "./ProviderHeader";
 
@@ -7,7 +7,7 @@ function ProviderLayout({ children }) {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
-        <div className="provider-dashboard">
+        <div className="provider-layout">
 
             <ProviderSidebar
                 sidebarOpen={sidebarOpen}

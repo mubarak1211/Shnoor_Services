@@ -1,11 +1,27 @@
 const authService = require("../services/authService");
+const serviceCategoryModel = require("../models/serviceCategory");
 
-const register = async(req,res)=>{
+const getActiveCategories = async (req, res, next) => {
     try {
-        const user = await authService.registerUser(req.body);
+        const categories = await serviceCategoryModel.getActiveCategories();
+
+        res.status(200).json({
+            success: true,
+            message: "Active categories fetched successfully",
+            categories
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const registerCustomer = async (req, res) => {
+    try {
+        const user = await authService.registerCustomer(req.body);
+
         res.status(201).json({
             success: true,
-            message: "User registered successfully",
+            message: "Customer registered successfully",
             user
         });
     } catch (error) {
@@ -16,7 +32,24 @@ const register = async(req,res)=>{
     }
 };
 
-const login = (req,res)=>{
+const registerProvider = async (req, res) => {
+    try {
+        const user = await authService.registerProvider(req.body);
+
+        res.status(201).json({
+            success: true,
+            message: "Provider registered successfully",
+            user
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+const login = (req, res) => {
     res.status(200).json({
         success: true,
         message: "Login successful",
@@ -29,7 +62,7 @@ const login = (req,res)=>{
     });
 };
 
-const getMe = (req,res)=>{
+const getMe = (req, res) => {
     res.status(200).json({
         success: true,
         user: {
@@ -41,25 +74,23 @@ const getMe = (req,res)=>{
     });
 };
 
-
-const logout = (req,res,next)=>{
-    req.logout((error)=>{
+const logout = (req, res, next) => {
+    req.logout((error) => {
         if (error) {
             return next(error);
         }
+
         req.session.destroy((error) => {
             if (error) {
                 return next(error);
             }
-            res.clearCookie(
-                "connect.sid",
-                {
-                    path: "/",
-                    httpOnly: true,
-                    secure: process.env.COOKIE_SECURE === "true",
-                    sameSite: process.env.COOKIE_SAME_SITE || "lax"
-                }
-            );
+
+            res.clearCookie("connect.sid", {
+                path: "/",
+                httpOnly: true,
+                secure: process.env.COOKIE_SECURE === "true",
+                sameSite: process.env.COOKIE_SAME_SITE || "lax"
+            });
 
             return res.status(200).json({
                 success: true,
@@ -69,9 +100,10 @@ const logout = (req,res,next)=>{
     });
 };
 
-
 module.exports = {
-    register,
+    getActiveCategories,
+    registerCustomer,
+    registerProvider,
     login,
     getMe,
     logout

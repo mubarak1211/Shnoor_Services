@@ -1,26 +1,24 @@
-
-import { useEffect } from "react";
 import AdminLayout from "../../components/admin/AdminLayout";
-import api from "../../services/api";
+
+import SettingsHeading from "../../components/admin/admin_settings/SettingsHeading";
+import ProfileSettings from "../../components/admin/admin_settings/ProfileSettings";
+import SecuritySettings from "../../components/admin/admin_settings/SecuritySettings";
+import PlatformSettings from "../../components/admin/admin_settings/PlatformSettings";
+
+import "../../styles/admin/adminSettings.css";
 
 function Settings() {
-
-    useEffect(() => {
-        const fetchSettings = async () => {
-            try {
-                const response = await api.get("/admin/settings");
-                console.log(response.data);
-            } catch (error) {
-                console.error("Settings error:", error);
-            }
-        };
-
-        fetchSettings();
-    }, []);
-
     return (
         <AdminLayout>
-            <h2>Settings</h2>
+            <div className="admin-settings">
+                <SettingsHeading />
+
+                <div className="settings-content">
+                    <ProfileSettings />
+                    <SecuritySettings />
+                    <PlatformSettings />
+                </div>
+            </div>
         </AdminLayout>
     );
 }

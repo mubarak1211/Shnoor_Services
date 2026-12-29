@@ -1,0 +1,338 @@
+
+.browse-services-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+.services-heading h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.services-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.service-categories {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.service-categories button {
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    -webkit-tap-highlight-color: rgba(118, 77, 121, 0.15);
+}
+
+.service-categories button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.service-categories button.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(118, 77, 121, 0.18);
+}
+
+.service-categories button:focus {
+    outline: none;
+}
+
+.service-categories button:active {
+    transform: scale(0.97);
+}
+
+/* Provider Grid */
+
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Provider Card */
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #ECE8EF;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 3px 14px rgba(48, 31, 62, 0.035);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: #D8C9DE;
+    box-shadow: 0 12px 28px rgba(48, 31, 62, 0.08);
+}
+
+/* Card Header */
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.service-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    margin: 0;
+    border: 1px solid #EEE5F1;
+    border-radius: 14px;
+    background: #F7F3F8;
+    color: var(--primary);
+}
+
+.service-category-label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #F6F1F7;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.service-card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: #F8F7F9;
+    color: #81758A;
+    transition: 0.25s;
+}
+
+.service-card:hover .service-card-arrow {
+    background: #F1E9F3;
+    color: var(--primary);
+    transform: translate(2px, -2px);
+}
+
+/* Card Content */
+
+.service-card-content {
+    flex: 1;
+    width: 100%;
+}
+
+.service-card-content h3 {
+    margin: 0 0 9px;
+    color: #292230;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.service-card-content p {
+    display: -webkit-box;
+    min-height: 42px;
+    margin: 0;
+    overflow: hidden;
+    color: #827B89;
+    font-size: 12px;
+    line-height: 1.7;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Provider Details */
+
+.service-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 16px 0;
+    border-top: 1px solid #F0EDF2;
+    border-bottom: 1px solid #F0EDF2;
+}
+
+.service-card-info div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #77717F;
+    font-size: 11px;
+}
+
+.service-card-info svg {
+    flex-shrink: 0;
+    color: #94749A;
+}
+
+.service-card-info span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Card Footer */
+
+.service-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.service-provider-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #665D6E;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.service-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+}
+
+.service-book-btn:hover {
+    background: #68436D;
+    box-shadow: 0 4px 12px rgba(118, 77, 121, 0.2);
+}
+
+.service-book-btn:active {
+    transform: scale(0.97);
+}
+
+.service-book-btn:focus {
+    outline: none;
+}
+
+.service-book-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Empty State */
+
+.no-services {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    grid-column: 1 / -1;
+    min-height: 220px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    text-align: center;
+}
+
+.no-services h3 {
+    margin: 0 0 7px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.no-services p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .services-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .browse-services-page {
+        gap: 16px;
+    }
+
+    .services-heading h2 {
+        font-size: 21px;
+    }
+
+    .services-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .service-card {
+        padding: 17px;
+    }
+
+    .service-card-content p {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .service-categories {
+        gap: 7px;
+    }
+
+    .service-categories button {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .service-card-footer {
+        align-items: center;
+    }
+
+    .service-book-btn {
+        padding: 9px 11px;
+    }
+}

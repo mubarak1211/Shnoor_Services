@@ -1,5 +1,5 @@
 import {useState} from "react";
-import CustomerSidebar from "./customerSidebar";
+import CustomerSidebar from "./CustomerSidebar";
 import CustomerHeader from "./CustomerHeader";
 
 function CustomerLayout({ children }){
