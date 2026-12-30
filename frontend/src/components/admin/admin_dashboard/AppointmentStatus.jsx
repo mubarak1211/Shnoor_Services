@@ -29,34 +29,42 @@ function AppointmentStatus({ statuses = [] }) {
             <div className="dashboard-card-heading">
                 <div>
                     <h3>Appointment Status</h3>
-                    <p>Current appointment breakdown</p>
+                    <p>Breakdown of all appointments</p>
                 </div>
+                <span className="status-total">{total.toLocaleString()} total</span>
             </div>
 
             <div className="status-list">
-                {statusCounts.map((item) => (
-                    <div className="status-item" key={item.name}>
-                        <div className="status-info">
-                            <span>
-                                <i className={`status-dot ${item.color}`}></i>
-                                {item.name}
-                            </span>
+                {statusCounts.map((item) => {
+                    const percent = total ? (item.count / total) * 100 : 0;
 
-                            <strong>{item.count}</strong>
-                        </div>
+                    return (
+                        <div className="status-item" key={item.name}>
+                            <div className="status-info">
+                                <span>
+                                    <i className={`status-dot ${item.color}`}></i>
+                                    {item.name}
+                                </span>
+                                <div className="status-metrics">
+                                    <strong>{item.count.toLocaleString()}</strong>
+                                    <span>{percent.toFixed(1)}%</span>
+                                </div>
+                            </div>
 
-                        <div className="status-progress">
-                            <div
-                                className={`status-progress-fill ${item.color}`}
-                                style={{
-                                    width: total
-                                        ? `${(item.count / total) * 100}%`
-                                        : "0%"
-                                }}
-                            ></div>
+                            <div className="status-progress">
+                                <div
+                                    className={`status-progress-fill ${item.color}`}
+                                    style={{ width: `${percent}%` }}
+                                    role="progressbar"
+                                    aria-label={`${item.name} appointments`}
+                                    aria-valuemin="0"
+                                    aria-valuemax={total}
+                                    aria-valuenow={item.count}
+                                />
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );

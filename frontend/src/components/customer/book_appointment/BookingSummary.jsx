@@ -3,13 +3,25 @@ import {
     Clock,
     Stethoscope,
     UserRound,
-    Ticket
+    Ticket,
+    CheckCircle2
 } from "lucide-react";
 
 function BookingSummary({ category, provider, date, time, appointment }) {
+    const appointmentDate = appointment?.appointment_start
+        ? new Date(appointment.appointment_start)
+        : date
+            ? new Date(`${date}T00:00:00+05:30`)
+            : null;
 
-    const formattedDate = date
-        ? new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+    const appointmentTime = appointment?.appointment_start
+        ? new Date(appointment.appointment_start)
+        : time
+            ? new Date(time)
+            : null;
+
+    const formattedDate = appointmentDate
+        ? appointmentDate.toLocaleDateString("en-IN", {
             timeZone: "Asia/Kolkata",
             month: "short",
             day: "numeric",
@@ -17,14 +29,18 @@ function BookingSummary({ category, provider, date, time, appointment }) {
         })
         : "Not selected";
 
-    const formattedTime = time
-        ? new Date(time).toLocaleTimeString("en-IN", {
+    const formatTime = (value) => new Date(value).toLocaleTimeString("en-IN", {
             timeZone: "Asia/Kolkata",
             hour: "2-digit",
             minute: "2-digit",
             hour12: true
-        })
-        : "Not selected";
+        });
+
+    const formattedTime = appointment?.appointment_start && appointment?.appointment_end
+        ? `${formatTime(appointment.appointment_start)} - ${formatTime(appointment.appointment_end)}`
+        : appointmentTime
+            ? formatTime(appointmentTime)
+            : "Not selected";
 
     return (
         <div className="booking-summary-card">
@@ -76,20 +92,30 @@ function BookingSummary({ category, provider, date, time, appointment }) {
             <div className="summary-token">
                 <Ticket size={22} />
                 <div>
-                    <small>Booking Reference</small>
+                    <small>Appointment Token</small>
                     <h3>
                         {appointment
-                            ? `#${appointment.id}`
-                            : "Generated after confirmation"}
+                            ? `#${appointment.token_number}`
+                            : "Generated after request"}
                     </h3>
                 </div>
             </div>
 
-            <div className="summary-note">
-                {appointment
-                    ? `Your appointment has been booked successfully. Current status: ${appointment.status}.`
-                    : "Your appointment will be pending until the provider confirms your booking."}
-            </div>
+            {appointment ? (
+                <div className="booking-success-state" role="status">
+                    <CheckCircle2 size={24} />
+                    <div>
+                        <strong>Appointment request sent successfully!</strong>
+                        <p>
+                            {provider} will review your request. Status: {appointment.status}.
+                        </p>
+                    </div>
+                </div>
+            ) : (
+                <div className="summary-note">
+                    Your appointment request will be pending until the provider confirms it.
+                </div>
+            )}
 
         </div>
     );

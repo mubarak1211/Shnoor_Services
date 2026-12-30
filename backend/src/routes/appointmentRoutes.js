@@ -8,11 +8,6 @@ const appointmentController = require("../controllers/appointmentController");
 router.use(authorizeRoles(ROLES.CUSTOMER));
 
 router.get(
-    "/providers/:providerId/services",
-    appointmentController.getProviderServices
-);
-
-router.get(
     "/availability",
     appointmentController.getAvailableSlots
 );

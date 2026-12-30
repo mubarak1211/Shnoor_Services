@@ -11,7 +11,8 @@ function AllAppointments({
     activeFilter,
     today,
     onComplete,
-    onCancel
+    onCancel,
+    onView
 }) {
     const filteredAppointments = appointments.filter((appointment) => {
         if (appointment.status === "PENDING") {
@@ -108,7 +109,7 @@ function AllAppointments({
                             <tr>
                                 <th>#</th>
                                 <th>Customer</th>
-                                <th>Service</th>
+                                <th>Appointment</th>
                                 <th>Date & Time</th>
                                 <th>Token</th>
                                 <th>Status</th>
@@ -202,6 +203,7 @@ function AllAppointments({
                                                 <button
                                                     className="view-btn"
                                                     type="button"
+                                                    onClick={() => onView(appointment)}
                                                 >
                                                     <Eye size={13} />
                                                     View Details

@@ -1,5 +1,5 @@
 import { NavLink,useNavigate } from "react-router-dom";
-import {LayoutDashboard,CalendarDays,ClipboardList,Clock,UserRound,Settings,LogOut,X} from "lucide-react";
+import {LayoutDashboard,CalendarDays,ClipboardList,Clock,UserRound,Settings,LogOut,X,Star} from "lucide-react";
 import {useAuth} from "../../context/AuthContext";
 function ProviderSidebar({sidebarOpen,setSidebarOpen}){
     const { logout } = useAuth();
@@ -64,6 +64,15 @@ function ProviderSidebar({sidebarOpen,setSidebarOpen}){
                 >
                     <Clock size={20} strokeWidth={1.8} />
                     <span>Availability</span>
+                </NavLink>
+
+                <NavLink
+                    to="/provider/reviews"
+                    className="sidebar-link"
+                    onClick={() => setSidebarOpen(false)}
+                >
+                    <Star size={20} strokeWidth={1.8} />
+                    <span>Reviews</span>
                 </NavLink>
 
                 <NavLink

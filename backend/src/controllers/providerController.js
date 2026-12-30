@@ -4,6 +4,8 @@ const appointmentModel = require("../models/appointment");
 const availabilityModel = require("../models/providerAvailability");
 const unavailabilityModel = require("../models/providerUnavailability");
 const providerScheduleModel = require("../models/providerSchedule");
+const reviewModel = require("../models/review");
+const activityLogModel = require("../models/activityLog");
 
 const getDashboard = async (req, res, next) => {
     try {
@@ -127,6 +129,14 @@ const updateAppointmentStatus = async (req, res, next, status) => {
                 status
             );
 
+        activityLogModel.createActivityLog(
+            req.user.id,
+            status.toLowerCase(),
+            `updated an appointment to ${status.toLowerCase()}`,
+            "APPOINTMENT",
+            appointmentId
+        ).catch((error) => console.error("Activity log error:", error));
+
         return res.status(200).json({
             success: true,
             message: `Appointment ${status.toLowerCase()} successfully`,
@@ -189,7 +199,8 @@ const getAvailability = async (req, res, next) => {
             message: "Provider availability fetched successfully",
             data: {
                 workingDays,
-                unavailableDates
+                unavailableDates,
+                slotDurationMinutes: provider.slot_duration_minutes
             }
         });
     } catch (error) {
@@ -199,7 +210,12 @@ const getAvailability = async (req, res, next) => {
 
 const updateAvailability = async (req, res, next) => {
     try {
-        const { workingDays, startTime, endTime } = req.body;
+        const {
+            workingDays,
+            startTime,
+            endTime,
+            slotDurationMinutes
+        } = req.body;
 
         if (
             !Array.isArray(workingDays) ||
@@ -224,6 +240,13 @@ const updateAvailability = async (req, res, next) => {
             return res.status(400).json({
                 success: false,
                 message: "Select at least one working day"
+            });
+        }
+
+        if (![30, 60].includes(Number(slotDurationMinutes))) {
+            return res.status(400).json({
+                success: false,
+                message: "Appointment duration must be 30 or 60 minutes"
             });
         }
 
@@ -254,7 +277,8 @@ const updateAvailability = async (req, res, next) => {
                 provider.id,
                 workingDays,
                 startTime,
-                endTime
+                endTime,
+                Number(slotDurationMinutes)
             );
 
         res.status(200).json({
@@ -552,6 +576,32 @@ const getSettings = async (req, res, next) => {
     }
 };
 
+const getReviews = async (req, res, next) => {
+    try {
+        const provider = await providerModel.findProviderByUserId(req.user.id);
+
+        if (!provider) {
+            return res.status(404).json({
+                success: false,
+                message: "Provider profile not found"
+            });
+        }
+
+        const [reviews, stats] = await Promise.all([
+            reviewModel.getProviderReviews(provider.id),
+            reviewModel.getProviderReviewStats(provider.id)
+        ]);
+
+        return res.status(200).json({
+            success: true,
+            message: "Provider reviews fetched successfully",
+            data: { reviews, stats }
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     getDashboard,
     getSchedule,
@@ -566,5 +616,6 @@ module.exports = {
     deleteUnavailableDate,
     getProfile,
     updateProfile,
-    getSettings
+    getSettings,
+    getReviews
 };

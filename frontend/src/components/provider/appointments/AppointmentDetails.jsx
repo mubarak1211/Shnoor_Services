@@ -42,7 +42,7 @@ function AppointmentDetails({ appointment, onClose }) {
                     <div className="appointment-detail-item">
                         <Stethoscope size={18} />
                         <div>
-                            <small>Service</small>
+                            <small>Appointment</small>
                             <strong>{appointment.service}</strong>
                         </div>
                     </div>
@@ -59,7 +59,10 @@ function AppointmentDetails({ appointment, onClose }) {
                         <Clock size={18} />
                         <div>
                             <small>Appointment Time</small>
-                            <strong>{appointment.time}</strong>
+                            <strong>
+                                {appointment.time}
+                                {appointment.duration && ` (${appointment.duration})`}
+                            </strong>
                         </div>
                     </div>
 

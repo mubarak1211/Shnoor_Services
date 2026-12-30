@@ -9,6 +9,8 @@ router.use(authorizeRoles(ROLES.CUSTOMER));
 router.get("/dashboard", customerController.getDashboard);
 
 router.get("/bookings", customerController.getBookings);
+router.put("/bookings/:id/cancel", customerController.cancelBooking);
+router.post("/bookings/:id/review", customerController.createBookingReview);
 
 router.get("/services", customerController.getServices);
 

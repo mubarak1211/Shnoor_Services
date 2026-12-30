@@ -585,6 +585,46 @@
     padding-top: 18px;
 }
 
+.provider-modal-reviews {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.provider-modal-reviews h4 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.provider-modal-review {
+    margin-top: 9px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FCFAFD;
+}
+
+.provider-modal-review > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.provider-modal-review span {
+    color: #A87518;
+    white-space: nowrap;
+}
+
+.provider-modal-review p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 .provider-modal-description h4 {
     font-size: 13px;
     font-weight: 650;

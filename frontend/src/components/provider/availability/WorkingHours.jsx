@@ -4,7 +4,8 @@ function WorkingHours({
     startTime,
     setStartTime,
     endTime,
-    setEndTime
+    setEndTime,
+    slotDuration
 }) {
 
     return (
@@ -47,8 +48,7 @@ function WorkingHours({
             </div>
 
             <div className="working-hours-note">
-                Appointment slots are automatically divided into one-hour
-                intervals.
+                Appointment slots are automatically divided into {slotDuration === 30 ? "30-minute" : "one-hour"} intervals.
             </div>
 
         </div>

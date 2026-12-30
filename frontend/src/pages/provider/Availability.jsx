@@ -162,6 +162,7 @@ function Availability() {
                             setStartTime={setStartTime}
                             endTime={endTime}
                             setEndTime={setEndTime}
+                            slotDuration={slotDuration}
                         />
                     </div>
 

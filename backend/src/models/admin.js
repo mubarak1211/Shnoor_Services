@@ -27,25 +27,71 @@ const getDashboardData = async () => {
     `;
 
     const activityQuery = `
-        SELECT DATE(created_at) AS date, COUNT(*) AS total
-        FROM appointments
-        WHERE created_at >= CURRENT_DATE - INTERVAL '6 days'
-        GROUP BY DATE(created_at)
-        ORDER BY date
+        WITH days AS (
+            SELECT generate_series(
+                CURRENT_DATE - INTERVAL '6 days',
+                CURRENT_DATE,
+                INTERVAL '1 day'
+            )::date AS date
+        ), daily_appointments AS (
+            SELECT created_at::date AS date, COUNT(*) AS total
+            FROM appointments
+            WHERE created_at >= CURRENT_DATE - INTERVAL '6 days'
+              AND created_at < CURRENT_DATE + INTERVAL '1 day'
+            GROUP BY created_at::date
+        )
+        SELECT days.date, COALESCE(daily_appointments.total, 0) AS total
+        FROM days
+        LEFT JOIN daily_appointments USING (date)
+        ORDER BY days.date
     `;
 
     const recentActivitiesQuery = `
-        SELECT
-            al.id,
-            al.activity_type,
-            al.description,
-            al.entity_type,
-            al.entity_id,
-            al.created_at,
-            COALESCE(u.full_name, 'System') AS user_name
-        FROM activity_logs al
-        LEFT JOIN users u ON al.user_id = u.id
-        ORDER BY al.created_at DESC
+        WITH activities AS (
+            SELECT
+                al.id::text AS id,
+                al.activity_type,
+                al.description,
+                al.entity_type,
+                al.entity_id,
+                al.created_at,
+                COALESCE(u.full_name, 'System') AS user_name
+            FROM activity_logs al
+            LEFT JOIN users u ON al.user_id = u.id
+
+            UNION ALL
+
+            SELECT
+                ('appointment-' || a.id)::text AS id,
+                'BOOKING' AS activity_type,
+                'booked an appointment' AS description,
+                'APPOINTMENT' AS entity_type,
+                a.id AS entity_id,
+                a.created_at,
+                cu.full_name AS user_name
+            FROM appointments a
+            JOIN customer_info ci ON ci.id = a.customer_id
+            JOIN users cu ON cu.id = ci.user_id
+            WHERE NOT EXISTS (SELECT 1 FROM activity_logs)
+
+            UNION ALL
+
+            SELECT
+                ('review-' || r.id)::text AS id,
+                'REVIEW' AS activity_type,
+                'left a provider review' AS description,
+                'REVIEW' AS entity_type,
+                r.id AS entity_id,
+                r.created_at,
+                cu.full_name AS user_name
+            FROM reviews r
+            JOIN customer_info ci ON ci.id = r.customer_id
+            JOIN users cu ON cu.id = ci.user_id
+            WHERE NOT EXISTS (SELECT 1 FROM activity_logs)
+        )
+        SELECT id, activity_type, description, entity_type, entity_id, created_at, user_name
+        FROM activities
+        ORDER BY created_at DESC
         LIMIT 5
     `;
 
@@ -120,6 +166,33 @@ const getProviders = async () => {
 
     const result = await pool.query(query);
     return result.rows;
+};
+
+const getProviderDetails = async (id) => {
+    const providerResult = await pool.query(`
+        SELECT pi.id, u.full_name, u.email, u.phone, pi.business_name,
+               pi.description, sc.name AS category, pi.address, pi.city,
+               pi.state, pi.postal_code, pi.approval_status, pi.is_active,
+               u.created_at
+        FROM provider_info pi
+        JOIN users u ON pi.user_id = u.id
+        LEFT JOIN service_categories sc ON pi.category_id = sc.id
+        WHERE pi.id = $1
+    `, [id]);
+
+    if (!providerResult.rows[0]) return null;
+
+    const reviewsResult = await pool.query(`
+        SELECT r.id, r.rating, r.comment, r.created_at,
+               u.full_name AS customer_name
+        FROM reviews r
+        JOIN customer_info ci ON r.customer_id = ci.id
+        JOIN users u ON ci.user_id = u.id
+        WHERE r.provider_id = $1
+        ORDER BY r.created_at DESC
+    `, [id]);
+
+    return { ...providerResult.rows[0], reviews: reviewsResult.rows };
 };
 
 const updateProviderApproval = async (id, approvalStatus) => {
@@ -307,7 +380,7 @@ const getAppointments = async () => {
             a.id,
             cu.full_name AS customer_name,
             COALESCE(NULLIF(pi.business_name, ''), pu.full_name) AS provider_name,
-            s.name AS service_name,
+            COALESCE(s.name, 'Provider appointment') AS service_name,
             a.appointment_start::date AS appointment_date,
             TO_CHAR(a.appointment_start, 'HH12:MI AM')
                 || ' - ' ||
@@ -321,8 +394,8 @@ const getAppointments = async () => {
         JOIN users cu ON ci.user_id = cu.id
         JOIN provider_info pi ON a.provider_id = pi.id
         JOIN users pu ON pi.user_id = pu.id
-        JOIN provider_services ps ON a.provider_service_id = ps.id
-        JOIN services s ON ps.service_id = s.id
+        LEFT JOIN provider_services ps ON a.provider_service_id = ps.id
+        LEFT JOIN services s ON ps.service_id = s.id
         ORDER BY a.appointment_start DESC
     `;
 
@@ -333,6 +406,7 @@ const getAppointments = async () => {
 module.exports = {
     getDashboardData,
     getProviders,
+    getProviderDetails,
     updateProviderApproval,
     updateProviderStatus,
     getCategories,

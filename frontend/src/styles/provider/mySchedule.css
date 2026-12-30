@@ -80,7 +80,7 @@
 
 .schedule-main-grid {
     display: grid;
-    grid-template-columns: minmax(310px, 0.85fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(340px, 1fr) minmax(0, 1.35fr);
     gap: 22px;
     align-items: start;
 }
@@ -91,6 +91,11 @@
     border: 1px solid #E5DDF5;
     border-radius: 14px;
     padding: 22px;
+}
+
+.schedule-calendar-section {
+    position: sticky;
+    top: 20px;
 }
 
 .schedule-calendar-heading {
@@ -228,6 +233,8 @@
 }
 
 .schedule-right-section {
+    position: sticky;
+    top: 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -378,6 +385,11 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    max-height: min(44vh, 440px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 6px 2px 2px;
+    scrollbar-gutter: stable;
 }
 
 .schedule-appointment-card {
@@ -398,6 +410,13 @@
 .schedule-appointment-card:hover {
     border-color: #CDB9D2;
     background: #FCFAFD;
+}
+
+.schedule-appointment-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .schedule-appointment-time {
@@ -455,6 +474,19 @@
     padding-top: 11px;
     border-top: 1px solid #F0EBF5;
     color: #77718A;
+}
+
+.schedule-appointment-token,
+.schedule-appointment-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+}
+
+.schedule-appointment-open {
+    color: #764D79;
+    font-weight: 650;
 }
 
 .schedule-status {
@@ -671,7 +703,7 @@
 
 @media (max-width: 1100px) {
     .schedule-main-grid {
-        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+        grid-template-columns: minmax(300px, 1fr) minmax(0, 1fr);
         gap: 16px;
     }
 
@@ -693,6 +725,15 @@
     .schedule-header-actions {
         width: 100%;
         justify-content: space-between;
+    }
+
+    .schedule-calendar-section,
+    .schedule-right-section {
+        position: static;
+    }
+
+    .schedule-appointments-list {
+        max-height: 380px;
     }
 }
 

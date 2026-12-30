@@ -47,5 +47,6 @@ router.get("/profile", providerController.getProfile);
 router.put("/profile", providerController.updateProfile);
 
 router.get("/settings", providerController.getSettings);
+router.get("/reviews", providerController.getReviews);
 
 module.exports = router;

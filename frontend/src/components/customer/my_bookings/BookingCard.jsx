@@ -1,22 +1,32 @@
 
-import { CalendarDays, Clock, UserRound } from "lucide-react";
+import { CalendarDays, Clock, UserRound, Star } from "lucide-react";
 
-function BookingCard({ booking }) {
+function BookingCard({ booking, onViewDetails }) {
     const appointmentDate = new Date(booking.appointment_start);
 
     const date = appointmentDate.toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
         day: "2-digit",
         month: "short",
         year: "numeric"
     });
 
-    const time = appointmentDate.toLocaleTimeString("en-IN", {
+    const formatTime = (value) => new Date(value).toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
     });
+    const time = `${formatTime(booking.appointment_start)} - ${formatTime(booking.appointment_end)}`;
 
     const status = booking.status.toLowerCase();
+    const statusLabels = {
+        PENDING: "Pending",
+        CONFIRMED: "Confirmed",
+        COMPLETED: "Completed",
+        CANCELLED: "Cancelled",
+        REJECTED: "Rejected"
+    };
 
     return (
         <div className="booking-card">
@@ -40,15 +50,30 @@ function BookingCard({ booking }) {
                     </div>
 
                     <span className="booking-token">
-                        SV-{booking.id}
+                        Token {booking.token_number}
                     </span>
                 </div>
             </div>
 
             <div className="booking-actions">
                 <span className={`booking-status ${status}`}>
-                    {booking.status}
+                    {statusLabels[booking.status] || booking.status}
                 </span>
+
+                {booking.review_id && (
+                    <span className="booking-reviewed-label">
+                        <Star size={13} fill="currentColor" />
+                        Reviewed · {booking.review_rating}/5
+                    </span>
+                )}
+
+                <button
+                    type="button"
+                    className="booking-details-btn"
+                    onClick={() => onViewDetails(booking)}
+                >
+                    View details
+                </button>
             </div>
         </div>
     );

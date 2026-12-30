@@ -1,5 +1,6 @@
 
 import { CalendarCheck, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function TodaySchedule({ appointments = [] }) {
     const today = new Date().toLocaleDateString("en-IN", {
@@ -29,6 +30,10 @@ function TodaySchedule({ appointments = [] }) {
                     <h3>Today's Schedule</h3>
                     <p>{today}</p>
                 </div>
+
+                <Link className="schedule-view-btn" to="/provider/schedule">
+                    View schedule <ArrowRight size={14} />
+                </Link>
             </div>
 
             {appointments.length === 0 ? (
@@ -50,17 +55,22 @@ function TodaySchedule({ appointments = [] }) {
             ) : (
                 <div className="provider-schedule-list">
                     {appointments.map((appointment) => (
-                        <div
+                        <Link
                             className="provider-schedule-item"
                             key={appointment.id}
+                            to="/provider/schedule"
                         >
                             <div className="schedule-time">
-                                {formatTime(appointment.appointment_start)}
+                                <strong>{formatTime(appointment.appointment_start)}</strong>
+                                <span>{formatTime(appointment.appointment_end)}</span>
                             </div>
 
                             <div className="schedule-customer">
                                 <h4>{appointment.customer_name}</h4>
-                                <p>{appointment.service_name || "Appointment"}</p>
+                                <p>
+                                    Appointment
+                                    {appointment.token && ` · Token #${appointment.token}`}
+                                </p>
                             </div>
 
                             <span className={`schedule-status ${appointment.status.toLowerCase()}`}>
@@ -68,7 +78,7 @@ function TodaySchedule({ appointments = [] }) {
                             </span>
 
                             <ArrowRight size={17} className="schedule-arrow" />
-                        </div>
+                        </Link>
                     ))}
                 </div>
             )}

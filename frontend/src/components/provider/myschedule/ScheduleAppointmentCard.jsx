@@ -1,133 +1,61 @@
+import { CalendarDays, Clock, Ticket, ArrowUpRight } from "lucide-react";
 
-import { useState } from "react";
-import { CalendarDays } from "lucide-react";
-import ScheduleAppointmentCard from "./ScheduleAppointmentCard";
-
-function SelectedDateAppointments({
-    selectedDate,
-    appointments,
-    onSelectAppointment
-}) {
-    const [activeFilter, setActiveFilter] = useState("ALL");
-
-    const filters = [
-        { label: "All", value: "ALL" },
-        { label: "Upcoming", value: "UPCOMING" },
-        { label: "Completed", value: "COMPLETED" },
-        { label: "Cancelled", value: "CANCELLED" }
-    ];
-
-    const now = Date.now();
-
-    const filteredAppointments = appointments.filter(appointment => {
-        if (activeFilter === "ALL") return true;
-
-        if (activeFilter === "UPCOMING") {
-            return (
-                ["PENDING", "CONFIRMED"].includes(appointment.status) &&
-                new Date(appointment.appointment_start).getTime() > now
-            );
-        }
-
-        if (activeFilter === "COMPLETED") {
-            return appointment.status === "COMPLETED";
-        }
-
-        if (activeFilter === "CANCELLED") {
-            return ["CANCELLED", "REJECTED"].includes(appointment.status);
-        }
-
-        return true;
+function formatTime(value) {
+    return new Date(value).toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
     });
+}
 
-    const getCount = (filter) => {
-        return appointments.filter(appointment => {
-            if (filter === "ALL") return true;
-
-            if (filter === "UPCOMING") {
-                return (
-                    ["PENDING", "CONFIRMED"].includes(appointment.status) &&
-                    new Date(appointment.appointment_start).getTime() > now
-                );
-            }
-
-            if (filter === "COMPLETED") {
-                return appointment.status === "COMPLETED";
-            }
-
-            return ["CANCELLED", "REJECTED"].includes(appointment.status);
-        }).length;
-    };
-
-    const formattedDate = new Date(
-        `${selectedDate}T12:00:00`
-    ).toLocaleDateString("en-IN", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-    const sortedAppointments = [...filteredAppointments].sort(
-        (a, b) =>
-            new Date(a.appointment_start) -
-            new Date(b.appointment_start)
-    );
+function ScheduleAppointmentCard({ appointment, onClick }) {
+    const initials = appointment.customer_name
+        ?.split(" ")
+        .map((part) => part[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase() || "CU";
 
     return (
-        <div className="selected-date-appointments">
-            <div className="selected-date-heading">
-                <div>
-                    <h3>Appointments</h3>
-                    <p>
-                        <CalendarDays size={15} />
-                        {formattedDate}
-                    </p>
+        <button
+            className="schedule-appointment-card"
+            type="button"
+            onClick={onClick}
+        >
+            <div className="schedule-appointment-topline">
+                <span className="schedule-appointment-time">
+                    <Clock size={14} />
+                    {formatTime(appointment.appointment_start)}
+                    {" - "}
+                    {formatTime(appointment.appointment_end)}
+                </span>
+
+                <span className={`schedule-status ${appointment.status.toLowerCase()}`}>
+                    {appointment.status}
+                </span>
+            </div>
+
+            <div className="schedule-appointment-main">
+                <div className="schedule-customer-avatar">{initials}</div>
+
+                <div className="schedule-appointment-info">
+                    <h4>{appointment.customer_name || "Customer"}</h4>
+                    <p>{appointment.service_name || "Appointment"}</p>
                 </div>
             </div>
 
-            <div className="schedule-filter-tabs">
-                {filters.map(filter => (
-                    <button
-                        key={filter.value}
-                        className={
-                            activeFilter === filter.value ? "active" : ""
-                        }
-                        onClick={() => setActiveFilter(filter.value)}
-                    >
-                        {filter.label}
-                        <span>{getCount(filter.value)}</span>
-                    </button>
-                ))}
+            <div className="schedule-appointment-footer">
+                <span className="schedule-appointment-token">
+                    <Ticket size={14} />
+                    Token #{appointment.token ?? "-"}
+                </span>
+                <span className="schedule-appointment-open">
+                    View details <ArrowUpRight size={14} />
+                </span>
             </div>
-
-            {sortedAppointments.length > 0 ? (
-                <div className="schedule-appointments-list">
-                    {sortedAppointments.map(appointment => (
-                        <ScheduleAppointmentCard
-                            key={appointment.id}
-                            appointment={appointment}
-                            onClick={() => onSelectAppointment(appointment)}
-                        />
-                    ))}
-                </div>
-            ) : (
-                <div className="schedule-empty-state">
-                    <div>
-                        <CalendarDays size={28} />
-                    </div>
-
-                    <h4>No appointments found</h4>
-                    <p>
-                        There are no {activeFilter === "ALL"
-                            ? ""
-                            : activeFilter.toLowerCase() + " "
-                        }appointments for this date.
-                    </p>
-                </div>
-            )}
-        </div>
+        </button>
     );
 }
 
-export default SelectedDateAppointments;
+export default ScheduleAppointmentCard;

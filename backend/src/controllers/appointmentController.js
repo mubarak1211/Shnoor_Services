@@ -1,6 +1,7 @@
 
 const appointmentModel = require("../models/appointment");
 const customerModel = require("../models/customer");
+const activityLogModel = require("../models/activityLog");
 
 
 const isValidDate = (date) => {
@@ -17,44 +18,17 @@ const isValidDate = (date) => {
 };
 
 
-const getProviderServices = async (req, res) => {
-    try {
-        const providerId = Number(req.params.providerId);
-
-        if (!Number.isInteger(providerId) || providerId <= 0) {
-            return res.status(400).json({
-                message: "Invalid provider ID"
-            });
-        }
-
-        const services = await appointmentModel.getProviderServices(providerId);
-
-        return res.status(200).json({
-            message: "Provider services fetched successfully",
-            services
-        });
-
-    } catch (error) {
-        console.error("Get provider services error:", error);
-
-        return res.status(500).json({
-            message: "Failed to fetch provider services"
-        });
-    }
-};
-
-
 const getAvailableSlots = async (req, res) => {
     try {
-        const providerServiceId = Number(req.query.provider_service_id);
+        const providerId = Number(req.query.provider_id);
         const date = req.query.date;
 
         if (
-            !Number.isInteger(providerServiceId) ||
-            providerServiceId <= 0
+            !Number.isInteger(providerId) ||
+            providerId <= 0
         ) {
             return res.status(400).json({
-                message: "Valid provider_service_id is required"
+                message: "Valid provider_id is required"
             });
         }
 
@@ -65,7 +39,7 @@ const getAvailableSlots = async (req, res) => {
         }
 
         const slots = await appointmentModel.getAvailableSlots(
-            providerServiceId,
+            providerId,
             date
         );
 
@@ -86,16 +60,16 @@ const getAvailableSlots = async (req, res) => {
 
 const createAppointment = async (req, res) => {
     try {
-        const { provider_service_id, appointment_start, customer_note } = req.body;
+        const { provider_id, appointment_start, customer_note } = req.body;
 
-        const providerServiceId = Number(provider_service_id);
+        const providerId = Number(provider_id);
 
         if (
-            !Number.isInteger(providerServiceId) ||
-            providerServiceId <= 0
+            !Number.isInteger(providerId) ||
+            providerId <= 0
         ) {
             return res.status(400).json({
-                message: "Valid provider_service_id is required"
+                message: "Valid provider_id is required"
             });
         }
 
@@ -129,10 +103,18 @@ const createAppointment = async (req, res) => {
 
         const appointment = await appointmentModel.createAppointment(
             customer.id,
-            providerServiceId,
+            providerId,
             appointment_start,
             customer_note
         );
+
+        activityLogModel.createActivityLog(
+            req.user.id,
+            "BOOKING",
+            "requested a new appointment",
+            "APPOINTMENT",
+            appointment.id
+        ).catch((error) => console.error("Activity log error:", error));
 
         return res.status(201).json({
             message: "Appointment booked successfully",
@@ -148,9 +130,9 @@ const createAppointment = async (req, res) => {
             });
         }
 
-        if (error.message === "INVALID_PROVIDER_SERVICE") {
+        if (error.message === "INVALID_PROVIDER") {
             return res.status(404).json({
-                message: "Provider service not found"
+                message: "Provider not found or unavailable"
             });
         }
 
@@ -162,7 +144,7 @@ const createAppointment = async (req, res) => {
 
         if (error.code === "23503") {
             return res.status(400).json({
-                message: "Invalid customer or provider service"
+                message: "Invalid customer or provider"
             });
         }
 
@@ -174,7 +156,6 @@ const createAppointment = async (req, res) => {
 
 
 module.exports = {
-    getProviderServices,
     getAvailableSlots,
     createAppointment
 };

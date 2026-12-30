@@ -1,0 +1,242 @@
+.provider-reviews-page {
+    width: 100%;
+    min-width: 0;
+    color: #211443;
+}
+
+.provider-reviews-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.provider-reviews-heading h2 {
+    margin: 0;
+    color: #211443;
+    font-size: 24px;
+}
+
+.provider-reviews-heading p {
+    margin: 7px 0 0;
+    color: #77718a;
+    font-size: 13px;
+}
+
+.provider-review-summary {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.3fr);
+    gap: 28px;
+    align-items: center;
+    padding: 24px;
+    border: 1px solid #e5ddf5;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.provider-review-average {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border-right: 1px solid #eee8f1;
+}
+
+.provider-review-average > strong {
+    color: #211443;
+    font-size: 42px;
+    line-height: 1;
+}
+
+.provider-review-average-stars,
+.provider-rating-row span,
+.provider-review-rating-pill {
+    display: flex;
+    align-items: center;
+    color: #e4a521;
+}
+
+.provider-review-average-stars {
+    gap: 3px;
+}
+
+.provider-review-average > span {
+    color: #77718a;
+    font-size: 12px;
+}
+
+.provider-review-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.provider-rating-row {
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr) 24px;
+    gap: 10px;
+    align-items: center;
+}
+
+.provider-rating-row span {
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.provider-rating-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f0edf2;
+}
+
+.provider-rating-track > div {
+    height: 100%;
+    border-radius: inherit;
+    background: #e4a521;
+}
+
+.provider-rating-row small {
+    color: #77718a;
+    font-size: 10px;
+    text-align: right;
+}
+
+.provider-review-list-section {
+    margin-top: 25px;
+}
+
+.provider-review-list-section > h3 {
+    margin: 0 0 13px;
+    color: #211443;
+    font-size: 16px;
+}
+
+.provider-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.provider-review-card {
+    padding: 17px 19px;
+    border: 1px solid #e5ddf5;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.provider-review-card-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.provider-review-customer-avatar {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f1eaf4;
+    color: #764d79;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.provider-review-customer {
+    flex: 1;
+    min-width: 0;
+}
+
+.provider-review-customer h4 {
+    margin: 0;
+    color: #211443;
+    font-size: 12px;
+}
+
+.provider-review-customer span {
+    display: block;
+    margin-top: 4px;
+    color: #77718a;
+    font-size: 10px;
+}
+
+.provider-review-rating-pill {
+    gap: 4px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #fff7e5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.provider-review-comment {
+    margin: 13px 0 0 50px;
+    color: #625b6d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.provider-reviews-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 24px;
+    border: 1px dashed #d8cddd;
+    border-radius: 13px;
+    color: #764d79;
+    text-align: center;
+}
+
+.provider-reviews-empty h4 {
+    margin: 11px 0 5px;
+    color: #211443;
+    font-size: 13px;
+}
+
+.provider-reviews-empty p,
+.provider-reviews-message {
+    max-width: 420px;
+    margin: 0;
+    color: #77718a;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.provider-reviews-message.error {
+    color: #b42318;
+}
+
+@media (max-width: 700px) {
+    .provider-review-summary {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .provider-review-average {
+        padding: 0 0 17px;
+        border-right: 0;
+        border-bottom: 1px solid #eee8f1;
+    }
+}
+
+@media (max-width: 480px) {
+    .provider-reviews-heading h2 {
+        font-size: 21px;
+    }
+
+    .provider-review-card {
+        padding: 14px;
+    }
+
+    .provider-review-comment {
+        margin-left: 0;
+    }
+}

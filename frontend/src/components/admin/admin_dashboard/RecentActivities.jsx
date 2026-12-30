@@ -1,6 +1,8 @@
 function getTimeAgo(date) {
+    const timestamp = new Date(date).getTime();
+    if (!Number.isFinite(timestamp)) return "Time unavailable";
     const seconds = Math.floor(
-        (Date.now() - new Date(date).getTime()) / 1000
+        (Date.now() - timestamp) / 1000
     );
 
     if (seconds < 60) return "Just now";
@@ -19,7 +21,7 @@ function RecentActivities({ activities = [] }) {
                     <p>Latest activities across the platform</p>
                 </div>
 
-                <span className="view-all">View All</span>
+                <span className="recent-activity-live">Latest updates</span>
             </div>
 
             <div className="activity-list">
@@ -47,7 +49,14 @@ function RecentActivities({ activities = [] }) {
                         </div>
                     ))
                 ) : (
-                    <p>No recent activities available.</p>
+                    <div className="activity-empty-state">
+                        <div className="activity-empty-icon">✦</div>
+                        <h4>Activity will show up here</h4>
+                        <p>
+                            New bookings, reviews, and appointment updates will
+                            appear as the platform is used.
+                        </p>
+                    </div>
                 )}
             </div>
         </div>

@@ -26,10 +26,16 @@ function ActivityOverview({ activity = [] }) {
                 {activity.length > 0 ? (
                     activity.map((item) => {
                         const count = Number(item.total || 0);
-                        const day = new Date(item.date).toLocaleDateString(
-                            "en-US",
-                            { weekday: "short" }
-                        );
+                        const dateKey = item.date instanceof Date
+                            ? item.date.toISOString().slice(0, 10)
+                            : String(item.date || "").slice(0, 10);
+                        const [year, month, date] = dateKey.split("-").map(Number);
+                        const day = year && month && date
+                            ? new Date(Date.UTC(year, month - 1, date)).toLocaleDateString(
+                                "en-IN",
+                                { weekday: "short", timeZone: "UTC" }
+                            )
+                            : "—";
 
                         return (
                             <div className="activity-bar-item" key={item.date}>
@@ -41,8 +47,9 @@ function ActivityOverview({ activity = [] }) {
                                     <div
                                         className="activity-bar"
                                         style={{
-                                            height: `${(count / maxCount) * 100}%`
+                                            height: `${count ? Math.max(8, (count / maxCount) * 100) : 0}%`
                                         }}
+                                        title={`${count} appointment${count === 1 ? "" : "s"}`}
                                     ></div>
                                 </div>
 

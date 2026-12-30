@@ -1,7 +1,7 @@
 .admin-dashboard {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 20px;
 }
 
 /* Dashboard Heading */
@@ -21,8 +21,8 @@
 
 .dashboard-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .dashboard-stat-card {
@@ -91,13 +91,14 @@
 .dashboard-middle,
 .dashboard-bottom {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1.5fr) minmax(290px, 1fr);
+    gap: 16px;
+    align-items: stretch;
 }
 
 .dashboard-card {
     min-width: 0;
-    padding: 22px;
+    padding: 20px;
     background: #FFFFFF;
     border: 1px solid #E5DDF5;
     border-radius: 12px;
@@ -145,11 +146,11 @@
 }
 
 .activity-chart {
-    height: 220px;
+    height: 205px;
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-    gap: 15px;
+    gap: 12px;
     padding-top: 15px;
 }
 
@@ -170,7 +171,7 @@
 
 .activity-bar-wrapper {
     width: 100%;
-    height: 155px;
+    height: 145px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -181,7 +182,7 @@
 .activity-bar {
     width: 55%;
     min-height: 5px;
-    background: #96739A;
+    background: linear-gradient(180deg, #A777AA, #764D79);
     border-radius: 7px 7px 0 0;
     transition: 0.3s ease;
 }
@@ -204,14 +205,30 @@
 .status-list {
     display: flex;
     flex-direction: column;
-    gap: 21px;
+    gap: 15px;
+}
+
+.status-total {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #F5F1F5;
+    color: #764D79;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .status-info {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 9px;
+    margin-bottom: 0;
     color: #514A60;
     font-size: 13px;
 }
@@ -225,6 +242,19 @@
 .status-info strong {
     color: #211443;
     font-size: 13px;
+}
+
+.status-metrics {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.status-info .status-metrics span {
+    display: inline;
+    color: #77718A;
+    font-size: 10px;
+    font-weight: 500;
 }
 
 .status-dot {
@@ -293,6 +323,91 @@
     flex-direction: column;
 }
 
+.dashboard-bottom > .dashboard-card {
+    display: flex;
+    flex-direction: column;
+    height: clamp(300px, 42vh, 390px);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dashboard-bottom > .dashboard-card > .dashboard-card-heading {
+    flex-shrink: 0;
+}
+
+.dashboard-bottom .activity-list,
+.dashboard-bottom .provider-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 7px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #C9B9CD transparent;
+}
+
+.dashboard-bottom .activity-list::-webkit-scrollbar,
+.dashboard-bottom .provider-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dashboard-bottom .activity-list::-webkit-scrollbar-thumb,
+.dashboard-bottom .provider-list::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #C9B9CD;
+}
+
+.recent-activity-live {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #F0E7F2;
+    color: #764D79;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.activity-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    padding: 20px;
+    border: 1px dashed #DCCFE0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #FCFAFD, #F7F2F8);
+    text-align: center;
+}
+
+.activity-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 11px;
+    border-radius: 13px;
+    background: #F0E7F2;
+    color: #764D79;
+    font-size: 23px;
+}
+
+.activity-empty-state h4 {
+    margin: 0;
+    color: #211443;
+    font-size: 13px;
+}
+
+.activity-empty-state p {
+    max-width: 310px;
+    margin: 7px 0 0;
+    color: #77718A;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
 .recent-activity-item {
     display: flex;
     align-items: center;
@@ -344,6 +459,17 @@
 }
 
 .activity-avatar.cancelled {
+    background: #FCEAEA;
+    color: #DC6262;
+}
+
+.activity-avatar.completed,
+.activity-avatar.review {
+    background: #E5F5EC;
+    color: #269B61;
+}
+
+.activity-avatar.rejected {
     background: #FCEAEA;
     color: #DC6262;
 }
@@ -486,6 +612,10 @@
         align-items: flex-start;
     }
 
+    .dashboard-bottom > .dashboard-card {
+        height: clamp(300px, 52vh, 390px);
+    }
+
     .activity-chart {
         gap: 7px;
     }
@@ -501,7 +631,7 @@
 }
 
 .dashboard-middle > .dashboard-card {
-    padding: 22px 28px;
+    padding: 20px 22px;
     background: #FFFFFF;
     border: 1px solid #E5DDF5;
     border-radius: 12px;
@@ -527,6 +657,33 @@
 
 .appointment-status {
     background: #FFFFFF;
+}
+
+.dashboard-middle > .dashboard-card.appointment-status {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.dashboard-middle > .dashboard-card.appointment-status > .dashboard-card-heading,
+.dashboard-middle > .dashboard-card.appointment-status > .status-list {
+    width: 100%;
+    min-width: 0;
+}
+
+.dashboard-middle > .dashboard-card.appointment-status > .dashboard-card-heading {
+    margin-bottom: 20px;
+}
+
+.dashboard-middle > .dashboard-card.appointment-status .status-info > span:first-child {
+    min-width: 0;
+    gap: 9px;
+}
+
+.dashboard-middle > .dashboard-card.appointment-status .status-metrics {
+    flex-shrink: 0;
+    gap: 8px;
+    margin-left: 12px;
 }
 
 .status-list {

@@ -5,11 +5,19 @@ import {
     Clock,
     Ticket
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
-function UpcomingAppointments({ appointments = [] }) {
+function UpcomingAppointments({
+    appointments = [],
+    onCancel,
+    cancellingAppointmentId,
+    actionError,
+    actionMessage
+}) {
 
     const formatDate = (date) => {
         return new Date(date).toLocaleDateString("en-IN", {
+            timeZone: "Asia/Kolkata",
             day: "2-digit",
             month: "short",
             year: "numeric"
@@ -18,11 +26,15 @@ function UpcomingAppointments({ appointments = [] }) {
 
     const formatTime = (date) => {
         return new Date(date).toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
             hour: "2-digit",
             minute: "2-digit",
             hour12: true
         });
     };
+
+    const formatTimeRange = (start, end) =>
+        `${formatTime(start)} - ${formatTime(end)}`;
 
     const getInitials = (name) => {
         return name
@@ -41,15 +53,31 @@ function UpcomingAppointments({ appointments = [] }) {
                     <p>Your next scheduled appointments</p>
                 </div>
 
-                <button className="customer-view-all">
+                <Link className="customer-view-all" to="/customer/bookings">
                     View All <ArrowRight size={14} />
-                </button>
+                </Link>
             </div>
 
-            <div className="upcoming-list">
+            {actionMessage && (
+                <p className="dashboard-action-message success">{actionMessage}</p>
+            )}
+            {actionError && (
+                <p className="dashboard-action-message error">{actionError}</p>
+            )}
+
+            <div className="upcoming-list" aria-label="Upcoming appointments" tabIndex={0}>
 
                 {appointments.length === 0 ? (
-                    <p>No upcoming appointments found.</p>
+                    <div className="upcoming-empty">
+                        <div className="upcoming-empty-icon">
+                            <CalendarDays size={23} />
+                        </div>
+                        <h4>No upcoming appointments</h4>
+                        <p>When you book a provider, your appointment date, time, and token will show here.</p>
+                        <Link to="/customer/book-appointment">
+                            Book an appointment <ArrowRight size={14} />
+                        </Link>
+                    </div>
                 ) : (
                     appointments.map((appointment) => (
                         <div
@@ -67,8 +95,10 @@ function UpcomingAppointments({ appointments = [] }) {
                                     <p>{appointment.service_name}</p>
                                 </div>
 
-                                <span className="appointment-status">
-                                    {appointment.status}
+                                <span className={`appointment-status ${appointment.status.toLowerCase()}`}>
+                                    {appointment.status === "PENDING"
+                                        ? "Pending"
+                                        : appointment.status}
                                 </span>
                             </div>
 
@@ -91,7 +121,10 @@ function UpcomingAppointments({ appointments = [] }) {
                                     <div>
                                         <span>Time</span>
                                         <p>
-                                            {formatTime(appointment.appointment_start)}
+                                            {formatTimeRange(
+                                                appointment.appointment_start,
+                                                appointment.appointment_end
+                                            )}
                                         </p>
                                     </div>
                                 </div>
@@ -100,20 +133,23 @@ function UpcomingAppointments({ appointments = [] }) {
                                     <Ticket size={17} />
 
                                     <div>
-                                        <span>Booking ID</span>
-                                        <p>SV-{appointment.id}</p>
+                                        <span>Appointment Token</span>
+                                        <p>{appointment.token_number}</p>
                                     </div>
                                 </div>
 
                             </div>
 
                             <div className="upcoming-card-actions">
-                                <button className="reschedule-btn">
-                                    Reschedule
-                                </button>
-
-                                <button className="cancel-btn">
-                                    Cancel Appointment
+                                <button
+                                    className="cancel-btn"
+                                    type="button"
+                                    onClick={() => onCancel(appointment)}
+                                    disabled={cancellingAppointmentId === appointment.id}
+                                >
+                                    {cancellingAppointmentId === appointment.id
+                                        ? "Cancelling..."
+                                        : "Cancel Appointment"}
                                 </button>
                             </div>
 

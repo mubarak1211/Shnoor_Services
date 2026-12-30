@@ -5,6 +5,7 @@ import {
     XCircle,
     ChevronRight
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function RecentActivity({ activities = [] }) {
 
@@ -27,11 +28,27 @@ function RecentActivity({ activities = [] }) {
             };
         }
 
+        if (activity.includes("REJECT")) {
+            return {
+                title: "Appointment Declined",
+                icon: XCircle,
+                color: "red"
+            };
+        }
+
         if (activity.includes("CONFIRM")) {
             return {
                 title: "Appointment Confirmed",
                 icon: CheckCircle,
                 color: "green"
+            };
+        }
+
+        if (activity.includes("PENDING") || activity.includes("REQUEST")) {
+            return {
+                title: "Appointment Request Sent",
+                icon: CalendarDays,
+                color: "purple"
             };
         }
 
@@ -44,6 +61,7 @@ function RecentActivity({ activities = [] }) {
 
     const formatDate = (date) => {
         return new Date(date).toLocaleDateString("en-IN", {
+            timeZone: "Asia/Kolkata",
             day: "2-digit",
             month: "short",
             year: "numeric"
@@ -57,12 +75,24 @@ function RecentActivity({ activities = [] }) {
                     <h3>Recent Activity</h3>
                     <p>Your latest appointment activities</p>
                 </div>
+                {activities.length > 0 && (
+                    <Link className="customer-view-all" to="/customer/bookings">
+                        View bookings <ChevronRight size={14} />
+                    </Link>
+                )}
             </div>
 
-            <div className="recent-activity-list">
+            <div className="recent-activity-list" aria-label="Recent appointment activity" tabIndex={0}>
 
                 {activities.length === 0 ? (
-                    <p>No recent activities found.</p>
+                    <div className="recent-activity-empty">
+                        <CalendarDays size={24} />
+                        <h4>No activity yet</h4>
+                        <p>Your booking requests and provider updates will appear here, including confirmations and completed appointments.</p>
+                        <Link to="/customer/book-appointment">
+                            Book an appointment
+                        </Link>
+                    </div>
                 ) : (
                     activities.map((activity) => {
                         const style = getActivityStyle(
@@ -72,9 +102,11 @@ function RecentActivity({ activities = [] }) {
                         const Icon = style.icon;
 
                         return (
-                            <div
+                            <Link
                                 className="recent-activity-item"
                                 key={activity.id}
+                                to={`/customer/bookings?appointmentId=${encodeURIComponent(activity.appointment_id || activity.id)}`}
+                                aria-label={`Open details for ${style.title}: ${activity.description}`}
                             >
                                 <div className={`recent-activity-icon ${style.color}`}>
                                     <Icon size={20} />
@@ -94,7 +126,7 @@ function RecentActivity({ activities = [] }) {
                                     size={18}
                                     className="activity-arrow"
                                 />
-                            </div>
+                            </Link>
                         );
                     })
                 )}

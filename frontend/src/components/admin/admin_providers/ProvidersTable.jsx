@@ -20,6 +20,8 @@ function ProvidersTable({ providers, setProviders }) {
     const [categoryFilter, setCategoryFilter] = useState("ALL");
     const [currentPage, setCurrentPage] = useState(1);
     const [selectedProvider, setSelectedProvider] = useState(null);
+    const [providerReviews, setProviderReviews] = useState([]);
+    const [loadingReviews, setLoadingReviews] = useState(false);
     const [updatingProvider, setUpdatingProvider] = useState(null);
 
     const providersPerPage = 5;
@@ -66,6 +68,21 @@ function ProvidersTable({ providers, setProviders }) {
     const changeFilter = (setter, value) => {
         setter(value);
         setCurrentPage(1);
+    };
+
+    const openProviderDetails = async (provider) => {
+        setSelectedProvider(provider);
+        setProviderReviews([]);
+        setLoadingReviews(true);
+        try {
+            const response = await api.get(`/admin/providers/${provider.id}`);
+            setProviderReviews(response.data.provider?.reviews || []);
+            setSelectedProvider(response.data.provider || provider);
+        } catch (error) {
+            console.error("Provider details error:", error);
+        } finally {
+            setLoadingReviews(false);
+        }
     };
 
     const updateProviderStatus = async (id, status) => {
@@ -294,7 +311,7 @@ function ProvidersTable({ providers, setProviders }) {
                                             <button
                                                 className="provider-action-btn view"
                                                 title="View Details"
-                                                onClick={() => setSelectedProvider(provider)}
+                                                onClick={() => openProviderDetails(provider)}
                                             >
                                                 <Eye size={16} />
                                             </button>
@@ -453,6 +470,25 @@ function ProvidersTable({ providers, setProviders }) {
                             <h4>Business Description</h4>
                             <p>{selectedProvider.description || "-"}</p>
                         </div>
+
+                        <section className="provider-modal-reviews">
+                            <h4>Customer reviews</h4>
+                            {loadingReviews ? (
+                                <p>Loading reviews...</p>
+                            ) : providerReviews.length ? (
+                                providerReviews.map((review) => (
+                                    <article className="provider-modal-review" key={review.id}>
+                                        <div>
+                                            <strong>{review.customer_name}</strong>
+                                            <span>{"★".repeat(Number(review.rating))} {review.rating}/5</span>
+                                        </div>
+                                        <p>{review.comment || "No written comment."}</p>
+                                    </article>
+                                ))
+                            ) : (
+                                <p>No reviews yet.</p>
+                            )}
+                        </section>
 
                         <div className="provider-modal-actions">
                             {selectedProvider.approval_status === "PENDING" && (

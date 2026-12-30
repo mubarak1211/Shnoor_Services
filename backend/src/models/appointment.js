@@ -1,50 +1,15 @@
-
 const pool = require("../config/db");
 
-const getProviderServices = async (providerId) => {
+const getAvailableSlots = async (providerId, date, db = pool) => {
     const query = `
-        SELECT
-            ps.id AS provider_service_id,
-            ps.provider_id,
-            ps.service_id,
-            s.name AS service_name,
-            s.description AS service_description,
-            s.duration_minutes,
-            sc.name AS category_name
-        FROM provider_services ps
-        JOIN services s ON ps.service_id = s.id
-        JOIN provider_info pi ON ps.provider_id = pi.id
-        JOIN users u ON pi.user_id = u.id
-        JOIN service_categories sc ON ps.category_id = sc.id
-        WHERE ps.provider_id = $1
-          AND ps.is_active = TRUE
-          AND s.is_active = TRUE
-          AND pi.approval_status = 'APPROVED'
-          AND pi.is_active = TRUE
-          AND u.is_active = TRUE
-          AND sc.is_active = TRUE
-        ORDER BY s.name
-    `;
-
-    const result = await pool.query(query, [providerId]);
-    return result.rows;
-};
-
-const getAvailableSlots = async (providerServiceId, date, db = pool) => {
-    const query = `
-        WITH provider_service AS (
+        WITH selected_provider AS (
             SELECT
-                ps.id AS provider_service_id,
-                ps.provider_id,
-                s.duration_minutes
-            FROM provider_services ps
-            JOIN services s ON ps.service_id = s.id
-            JOIN provider_info pi ON ps.provider_id = pi.id
+                pi.id AS provider_id,
+                pi.slot_duration_minutes AS slot_minutes
+            FROM provider_info pi
             JOIN users u ON pi.user_id = u.id
-            JOIN service_categories sc ON ps.category_id = sc.id
-            WHERE ps.id = $1
-              AND ps.is_active = TRUE
-              AND s.is_active = TRUE
+            JOIN service_categories sc ON pi.category_id = sc.id
+            WHERE pi.id = $1
               AND pi.approval_status = 'APPROVED'
               AND pi.is_active = TRUE
               AND u.is_active = TRUE
@@ -55,10 +20,11 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
             SELECT
                 pa.start_time,
                 pa.end_time,
-                ps.duration_minutes
+                selected_provider.slot_minutes,
+                selected_provider.provider_id
             FROM provider_availability pa
-            CROSS JOIN provider_service ps
-            WHERE pa.provider_id = ps.provider_id
+            CROSS JOIN selected_provider
+            WHERE pa.provider_id = selected_provider.provider_id
               AND pa.day_of_week = EXTRACT(DOW FROM $2::date)
               AND pa.is_available = TRUE
         ),
@@ -67,15 +33,16 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
             SELECT
                 gs.slot_start,
                 gs.slot_start +
-                    make_interval(mins => wh.duration_minutes) AS slot_end
+                    make_interval(mins => wh.slot_minutes) AS slot_end,
+                wh.provider_id
             FROM working_hours wh
             CROSS JOIN LATERAL generate_series(
                 (($2::date + wh.start_time) AT TIME ZONE 'Asia/Kolkata'),
                 (
                     ($2::date + wh.end_time) AT TIME ZONE 'Asia/Kolkata'
-                    - make_interval(mins => wh.duration_minutes)
+                    - make_interval(mins => wh.slot_minutes)
                 ),
-                make_interval(mins => wh.duration_minutes)
+                make_interval(mins => wh.slot_minutes)
             ) AS gs(slot_start)
         )
 
@@ -83,36 +50,48 @@ const getAvailableSlots = async (providerServiceId, date, db = pool) => {
             slots.slot_start,
             slots.slot_end
         FROM slots
-        CROSS JOIN provider_service ps
         WHERE slots.slot_start > CURRENT_TIMESTAMP
+
           AND NOT EXISTS (
               SELECT 1
               FROM provider_unavailability pu
-              WHERE pu.provider_id = ps.provider_id
+              WHERE pu.provider_id = slots.provider_id
                 AND tstzrange(pu.start_at, pu.end_at, '[)')
-                    && tstzrange(slots.slot_start, slots.slot_end, '[)')
+                    && tstzrange(
+                        slots.slot_start,
+                        slots.slot_end,
+                        '[)'
+                    )
           )
+
           AND NOT EXISTS (
               SELECT 1
               FROM appointments a
-              WHERE a.provider_id = ps.provider_id
+              WHERE a.provider_id = slots.provider_id
                 AND a.status IN ('PENDING', 'CONFIRMED')
                 AND tstzrange(
                     a.appointment_start,
                     a.appointment_end,
                     '[)'
-                ) && tstzrange(slots.slot_start, slots.slot_end, '[)')
+                ) && tstzrange(
+                    slots.slot_start,
+                    slots.slot_end,
+                    '[)'
+                )
           )
+
         ORDER BY slots.slot_start
     `;
 
-    const result = await db.query(query, [providerServiceId, date]);
+    const result = await db.query(query, [providerId, date]);
+
     return result.rows;
 };
 
+
 const createAppointment = async (
     customerId,
-    providerServiceId,
+    providerId,
     appointmentStart,
     customerNote
 ) => {
@@ -122,19 +101,25 @@ const createAppointment = async (
         await client.query("BEGIN");
 
         const providerQuery = `
-            SELECT pi.id AS provider_id
-            FROM provider_services ps
-            JOIN provider_info pi ON ps.provider_id = pi.id
-            WHERE ps.id = $1
+            SELECT
+                pi.id AS provider_id
+            FROM provider_info pi
+            JOIN users u ON pi.user_id = u.id
+            JOIN service_categories sc ON pi.category_id = sc.id
+            WHERE pi.id = $1
+              AND pi.approval_status = 'APPROVED'
+              AND pi.is_active = TRUE
+              AND u.is_active = TRUE
+              AND sc.is_active = TRUE
             FOR UPDATE OF pi
         `;
 
         const providerResult = await client.query(providerQuery, [
-            providerServiceId
+            providerId
         ]);
 
         if (providerResult.rows.length === 0) {
-            throw new Error("INVALID_PROVIDER_SERVICE");
+            throw new Error("INVALID_PROVIDER");
         }
 
         const requestedStart = new Date(appointmentStart);
@@ -143,15 +128,20 @@ const createAppointment = async (
             throw new Error("INVALID_APPOINTMENT_DATE");
         }
 
-        const appointmentDate = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Kolkata",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }).format(requestedStart);
+        const dateQuery = `
+            SELECT
+                ($1::timestamptz AT TIME ZONE 'Asia/Kolkata')::date
+                AS appointment_date
+        `;
+
+        const dateResult = await client.query(dateQuery, [
+            requestedStart.toISOString()
+        ]);
+
+        const appointmentDate = dateResult.rows[0].appointment_date;
 
         const availableSlots = await getAvailableSlots(
-            providerServiceId,
+            providerId,
             appointmentDate,
             client
         );
@@ -164,31 +154,59 @@ const createAppointment = async (
             throw new Error("SLOT_UNAVAILABLE");
         }
 
+        // Generate the next token for this provider and appointment date.
+        const tokenQuery = `
+            INSERT INTO provider_daily_tokens (
+                provider_id,
+                appointment_date,
+                last_token_number
+            )
+            VALUES ($1, $2, 1)
+
+            ON CONFLICT (provider_id, appointment_date)
+            DO UPDATE SET
+                last_token_number =
+                    provider_daily_tokens.last_token_number + 1
+
+            RETURNING last_token_number
+        `;
+
+        const tokenResult = await client.query(tokenQuery, [
+            providerId,
+            appointmentDate
+        ]);
+
+        const tokenNumber = tokenResult.rows[0].last_token_number;
+
         const insertQuery = `
             INSERT INTO appointments (
                 customer_id,
                 provider_id,
                 provider_service_id,
+                appointment_date,
+                token_number,
                 appointment_start,
                 appointment_end,
                 status,
                 customer_note
             )
-            VALUES ($1, $2, $3, $4, $5, 'PENDING', $6)
+            VALUES ($1, $2, NULL, $3, $4, $5, $6, 'PENDING', $7)
             RETURNING *
         `;
 
-        const result = await client.query(insertQuery, [
+        const appointmentResult = await client.query(insertQuery, [
             customerId,
-            providerResult.rows[0].provider_id,
-            providerServiceId,
+            providerId,
+            appointmentDate,
+            tokenNumber,
             selectedSlot.slot_start,
             selectedSlot.slot_end,
-            customerNote || null
+            customerNote?.trim() || null
         ]);
 
         await client.query("COMMIT");
-        return result.rows[0];
+
+        return appointmentResult.rows[0];
 
     } catch (error) {
         await client.query("ROLLBACK");
@@ -204,6 +222,7 @@ const createAppointment = async (
     }
 };
 
+
 const getProviderAppointments = async (providerId) => {
     const query = `
         SELECT
@@ -211,6 +230,8 @@ const getProviderAppointments = async (providerId) => {
             a.customer_id,
             a.provider_id,
             a.provider_service_id,
+            a.appointment_date,
+            a.token_number AS token,
             a.appointment_start,
             a.appointment_end,
             a.status,
@@ -221,7 +242,7 @@ const getProviderAppointments = async (providerId) => {
             u.email,
             u.phone,
 
-            COALESCE(s.name, 'Service') AS service,
+            COALESCE(s.name, 'Provider appointment') AS service,
 
             CONCAT(
                 ROUND(
@@ -268,6 +289,7 @@ const getProviderAppointments = async (providerId) => {
 
     return result.rows;
 };
+
 
 const updateProviderAppointmentStatus = async (
     appointmentId,
@@ -328,8 +350,8 @@ const updateProviderAppointmentStatus = async (
     throw new Error("INVALID_STATUS_TRANSITION");
 };
 
+
 module.exports = {
-    getProviderServices,
     getAvailableSlots,
     createAppointment,
     getProviderAppointments,

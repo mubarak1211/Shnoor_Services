@@ -8,6 +8,7 @@ const getProviderSchedule = async (provider_id, month) => {
             a.customer_id,
             a.provider_id,
             a.provider_service_id,
+            a.token_number AS token,
             a.appointment_start,
             a.appointment_end,
             a.status,
@@ -17,7 +18,7 @@ const getProviderSchedule = async (provider_id, month) => {
             u.full_name AS customer_name,
             u.email AS customer_email,
             u.phone AS customer_phone,
-            s.name AS service_name,
+            COALESCE(s.name, 'Provider appointment') AS service_name,
             TO_CHAR(
                 a.appointment_start AT TIME ZONE 'Asia/Kolkata',
                 'YYYY-MM-DD'
@@ -131,12 +132,13 @@ const getProviderDashboard = async (providerId) => {
     const appointmentsQuery = `
         SELECT
             a.id,
+            a.token_number AS token,
             a.appointment_start,
             a.appointment_end,
             a.status,
             a.customer_note,
             u.full_name AS customer_name,
-            s.name AS service_name
+            COALESCE(s.name, 'Provider appointment') AS service_name
         FROM appointments a
         JOIN customer_info ci
             ON a.customer_id = ci.id
@@ -148,6 +150,7 @@ const getProviderDashboard = async (providerId) => {
         LEFT JOIN services s
             ON ps.service_id = s.id
         WHERE a.provider_id = $1
+            AND a.status IN ('PENDING', 'CONFIRMED')
             AND a.appointment_start >= (
                 date_trunc(
                     'day',
@@ -163,6 +166,7 @@ const getProviderDashboard = async (providerId) => {
                 ) AT TIME ZONE 'Asia/Kolkata'
             )
         ORDER BY a.appointment_start ASC
+        LIMIT 6
     `;
 
     const [statsResult, appointmentsResult] = await Promise.all([

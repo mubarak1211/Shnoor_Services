@@ -35,7 +35,7 @@ function AppointmentRequests({
                             <tr>
                                 <th>#</th>
                                 <th>Customer</th>
-                                <th>Service</th>
+                                <th>Appointment</th>
                                 <th>Date & Time</th>
                                 <th>Token</th>
                                 <th>Status</th>

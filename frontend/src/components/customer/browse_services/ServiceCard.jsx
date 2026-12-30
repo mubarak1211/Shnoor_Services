@@ -12,6 +12,7 @@ import {
     Users,
     Stethoscope
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function getCategoryIcon(category = "") {
     const name = category.toLowerCase();
@@ -103,14 +104,19 @@ function ServiceCard({ provider }) {
                         color={hasRating ? "#F5B544" : "#A5A0AD"}
                     />
                     <span>
-                        {hasRating ? rating.toFixed(1) : "New provider"}
+                        {hasRating
+                            ? `${rating.toFixed(1)} · ${provider.review_count || 0} ${Number(provider.review_count) === 1 ? "review" : "reviews"}`
+                            : "New provider"}
                     </span>
                 </div>
 
-                <button className="service-book-btn">
+                <Link
+                    className="service-book-btn"
+                    to={`/customer/book-appointment?providerId=${encodeURIComponent(provider.id)}`}
+                >
                     Book Now
                     <ArrowUpRight size={17} />
-                </button>
+                </Link>
             </div>
 
         </div>

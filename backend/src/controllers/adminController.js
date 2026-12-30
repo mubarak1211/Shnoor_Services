@@ -1,5 +1,6 @@
 
 const adminModel = require("../models/admin");
+const activityLogModel = require("../models/activityLog");
 
 const getDashboard = async (req, res, next) => {
     try {
@@ -24,6 +25,22 @@ const getProviders = async (req, res, next) => {
             message: "Providers fetched successfully",
             providers
         });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const getProviderDetails = async (req, res, next) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ success: false, message: "Invalid provider ID" });
+        }
+        const provider = await adminModel.getProviderDetails(id);
+        if (!provider) {
+            return res.status(404).json({ success: false, message: "Provider not found" });
+        }
+        return res.status(200).json({ success: true, provider });
     } catch (error) {
         next(error);
     }
@@ -59,6 +76,14 @@ const updateProviderApproval = async (req, res, next) => {
                 message: "Provider not found"
             });
         }
+
+        activityLogModel.createActivityLog(
+            req.user.id,
+            "PROVIDER",
+            `${approval_status.toLowerCase()} a service provider`,
+            "PROVIDER",
+            Number(id)
+        ).catch((error) => console.error("Activity log error:", error));
 
         res.status(200).json({
             success: true,
@@ -323,20 +348,10 @@ const getSettings = async (req, res, next) => {
     }
 };
 
-const getAnalytics = async (req, res, next) => {
-    try {
-        res.status(200).json({
-            success: true,
-            message: "Analytics page accessed successfully"
-        });
-    } catch (error) {
-        next(error);
-    }
-};
-
 module.exports = {
     getDashboard,
     getProviders,
+    getProviderDetails,
     updateProviderApproval,
     updateProviderStatus,
     getCategories,
@@ -346,6 +361,5 @@ module.exports = {
     getCustomers,
     updateCustomerStatus,
     getAppointments,
-    getSettings,
-    getAnalytics
+    getSettings
 };

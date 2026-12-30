@@ -65,6 +65,8 @@ CREATE TABLE provider_info (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT UNIQUE NOT NULL,
     category_id BIGINT NOT NULL,
+    slot_duration_minutes INTEGER NOT NULL DEFAULT 60
+        CHECK (slot_duration_minutes IN (30, 60)),
     business_name VARCHAR(150),
     description TEXT,
     address TEXT,
@@ -208,7 +210,7 @@ CREATE TABLE appointments (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id BIGINT NOT NULL,
     provider_id BIGINT NOT NULL,
-    provider_service_id BIGINT NOT NULL,
+    provider_service_id BIGINT,
 
     appointment_date DATE NOT NULL,
     token_number INTEGER NOT NULL
@@ -266,6 +268,9 @@ EXCLUDE USING gist (
     tstzrange(appointment_start, appointment_end, '[)') WITH &&
 )
 WHERE (status IN ('PENDING', 'CONFIRMED'));
+
+CREATE INDEX idx_appointments_provider_start
+    ON appointments (provider_id, appointment_start);
 
 
 CREATE TABLE notifications (

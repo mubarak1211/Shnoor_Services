@@ -82,7 +82,12 @@ function ScheduleAppointmentDetails({ appointment, onClose }) {
                     </div>
 
                     <div className="schedule-detail-row">
-                        <span className="schedule-detail-label">Service</span>
+                        <span className="schedule-detail-label">Token</span>
+                        <span>{appointment.token ?? "Not available"}</span>
+                    </div>
+
+                    <div className="schedule-detail-row">
+                        <span className="schedule-detail-label">Appointment</span>
                         <span>{appointment.service_name || "Not available"}</span>
                     </div>
 

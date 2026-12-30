@@ -107,12 +107,23 @@ const replaceProviderAvailability = async (
     provider_id,
     workingDays,
     start_time,
-    end_time
+    end_time,
+    slot_duration_minutes
 ) => {
     const client = await pool.connect();
 
     try {
         await client.query("BEGIN");
+
+        await client.query(
+            `
+            UPDATE provider_info
+            SET slot_duration_minutes = $2,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = $1
+            `,
+            [provider_id, slot_duration_minutes]
+        );
 
         await client.query(
             `DELETE FROM provider_availability WHERE provider_id = $1`,

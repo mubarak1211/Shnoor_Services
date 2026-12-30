@@ -86,10 +86,25 @@ const findReviewById = async (id) => {
     return result.rows[0];
 };
 
+const findCompletedAppointmentForCustomer = async (appointment_id, customer_id) => {
+    const query = `
+        SELECT id, provider_id
+        FROM appointments
+        WHERE id = $1
+          AND customer_id = $2
+          AND status = 'COMPLETED'
+    `;
+
+    const result = await pool.query(query, [appointment_id, customer_id]);
+
+    return result.rows[0];
+};
+
 module.exports = {
     createReview,
     getProviderReviews,
     getProviderReviewStats,
     findReviewByAppointment,
-    findReviewById
+    findReviewById,
+    findCompletedAppointmentForCustomer
 };

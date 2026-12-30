@@ -1,5 +1,5 @@
 import {NavLink,useNavigate} from "react-router-dom";
-import {LayoutDashboard,BriefcaseBusiness,Users,CalendarDays,ChartNoAxesCombined,Tags,Settings,LogOut,X} from "lucide-react";
+import {LayoutDashboard,BriefcaseBusiness,Users,CalendarDays,Tags,Settings,LogOut,X} from "lucide-react";
 import {useAuth} from "../../context/AuthContext";
 
 function AdminSidebar({sidebarOpen,setSidebarOpen}){
@@ -51,11 +51,6 @@ function AdminSidebar({sidebarOpen,setSidebarOpen}){
                 <NavLink to="/admin/appointments" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
                     <CalendarDays size={20}  />
                     <span>Appointments</span>
-                </NavLink>
-
-                <NavLink to="/admin/analytics" className="sidebar-link" onClick={() => setSidebarOpen(false)}>
-                    <ChartNoAxesCombined size={20}  />
-                    <span>Analytics</span>
                 </NavLink>
 
                 <NavLink to="/admin/settings" className="sidebar-link" onClick={() => setSidebarOpen(false)}>

@@ -10,6 +10,7 @@ router.use(authorizeRoles(ROLES.ADMIN));
 router.get("/dashboard", adminController.getDashboard);
 
 router.get("/providers", adminController.getProviders);
+router.get("/providers/:id", adminController.getProviderDetails);
 router.patch("/providers/:id/approval", adminController.updateProviderApproval);
 router.patch("/providers/:id/status", adminController.updateProviderStatus);
 
@@ -23,7 +24,6 @@ router.patch("/customers/:id/status", adminController.updateCustomerStatus);
 
 router.get("/appointments", adminController.getAppointments);
 
-router.get("/analytics", adminController.getAnalytics);
 
 router.get("/settings", adminController.getSettings);
 

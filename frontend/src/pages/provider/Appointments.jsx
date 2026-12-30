@@ -5,6 +5,7 @@ import AppointmentStats from "../../components/provider/appointments/Appointment
 import AppointmentRequests from "../../components/provider/appointments/AppointmentRequests";
 import AppointmentFilters from "../../components/provider/appointments/AppointmentFilters";
 import AllAppointments from "../../components/provider/appointments/AllAppointments";
+import AppointmentDetails from "../../components/provider/appointments/AppointmentDetails";
 import api from "../../services/api";
 import "../../styles/provider/Appointments.css";
 
@@ -22,6 +23,7 @@ function Appointments() {
     const [activeFilter, setActiveFilter] = useState("All");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [selectedAppointment, setSelectedAppointment] = useState(null);
 
     const today = getTodayIST();
 
@@ -98,6 +100,11 @@ function Appointments() {
                         : appointment
                 )
             );
+            setSelectedAppointment((appointment) =>
+                appointment?.id === id
+                    ? { ...appointment, status }
+                    : appointment
+            );
         } catch (error) {
             setError(
                 error.response?.data?.message ||
@@ -156,9 +163,15 @@ function Appointments() {
                             onCancel={(id) =>
                                 updateAppointmentStatus(id, "CANCELLED")
                             }
+                            onView={setSelectedAppointment}
                         />
                     </>
                 )}
+
+                <AppointmentDetails
+                    appointment={selectedAppointment}
+                    onClose={() => setSelectedAppointment(null)}
+                />
 
             </div>
         </ProviderLayout>

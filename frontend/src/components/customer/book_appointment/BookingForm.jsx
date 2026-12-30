@@ -21,10 +21,7 @@ function BookingForm({
     setCategory,
     provider,
     setProvider,
-    services,
     slots,
-    service,
-    setService,
     date,
     setDate,
     time,
@@ -33,7 +30,6 @@ function BookingForm({
     setCustomerNote,
     loadingCategories,
     loadingProviders,
-    loadingServices,
     loadingSlots,
     booking,
     error,
@@ -45,7 +41,7 @@ function BookingForm({
 
             <div className="booking-section-heading">
                 <h3>Appointment Details</h3>
-                <p>Fill in the details to schedule your appointment.</p>
+                <p>Choose a category, provider, date, and an open time slot.</p>
             </div>
 
             <div className="booking-field">
@@ -96,7 +92,7 @@ function BookingForm({
 
                     {providers.map((item) => (
                         <option key={item.id} value={item.id}>
-                            {item.full_name}
+                            {item.full_name || item.business_name}
                         </option>
                     ))}
                 </select>
@@ -143,8 +139,9 @@ function BookingForm({
                                 time === slot.slot_start ? "selected" : ""
                             }
                             onClick={() => setTime(slot.slot_start)}
+                            disabled={booking}
                         >
-                            {formatTime(slot.slot_start)}
+                            {formatTime(slot.slot_start)} - {formatTime(slot.slot_end)}
                         </button>
                     ))}
 
@@ -168,9 +165,9 @@ function BookingForm({
                 type="button"
                 className="confirm-booking-btn"
                 onClick={onSubmit}
-                disabled={booking || !provider}
+                disabled={booking || !provider || !date || !time}
             >
-                {booking ? "Booking..." : "Confirm Appointment"}
+                {booking ? "Sending request..." : "Request Appointment"}
             </button>
 
         </div>
